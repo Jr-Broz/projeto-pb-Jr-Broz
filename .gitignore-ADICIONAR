@@ -1,0 +1,4 @@
+# ---- acrescente estas linhas ao seu .gitignore ----
+models/
+*.onnx
+*.pt

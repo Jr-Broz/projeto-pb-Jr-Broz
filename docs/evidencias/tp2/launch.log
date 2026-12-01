@@ -1,0 +1,3 @@
+[INFO] [launch]: All log files can be found below /home/joao/.ros/log/2026-10-12-17-12-47-273513-UbuntuROS2-5223
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Unable to parse the value of parameter robot_description as yaml. If the parameter is meant to be a string, try wrapping it in launch_ros.parameter_descriptions.ParameterValue(value, value_type=str)
