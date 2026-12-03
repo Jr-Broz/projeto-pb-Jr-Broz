@@ -42,6 +42,8 @@ setup(
     license='MIT',
     tests_require=['pytest'],
     entry_points={'console_scripts': [
+            'laser_virtual = aracne_sim.laser_virtual:main',
+            'rota = aracne_sim.rota:main',
             'segmentador = aracne_sim.segmentador:main',
         'passeio = aracne_sim.passeio:main',
         'salvar_frame = aracne_sim.salvar_frame:main',

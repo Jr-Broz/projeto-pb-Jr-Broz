@@ -1,0 +1,43 @@
+[INFO] [1796262259.986350483] [vigia]: esperando o servidor navigate_to_pose...
+[INFO] [1796262260.491037791] [vigia]: servidor no ar.
+[INFO] [1796262260.493320466] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[INFO] [1796262261.038693668] [vigia]:   faltam 7.2 m (recuperacoes do Nav2: 0)
+[INFO] [1796262262.809888416] [vigia]:   faltam 7.0 m (recuperacoes do Nav2: 0)
+[INFO] [1796262263.062258861] [vigia]:   faltam 7.1 m (recuperacoes do Nav2: 0)
+[INFO] [1796262263.938659280] [vigia]:   faltam 7.0 m (recuperacoes do Nav2: 0)
+[INFO] [1796262264.097246607] [vigia]:   faltam 7.4 m (recuperacoes do Nav2: 0)
+[INFO] [1796262266.132677626] [vigia]:   faltam 11.2 m (recuperacoes do Nav2: 0)
+[INFO] [1796262296.136603855] [vigia]:   faltam 10.6 m (recuperacoes do Nav2: 16)
+[WARN] [1796262298.093249382] [vigia]: obstaculo a 0.36 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262298.098106712] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262298.128708685] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262300.100527501] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262300.104171325] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262301.633407297] [vigia]: obstaculo a 0.32 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262301.647175764] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262301.671822725] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262303.648510566] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262303.650111295] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262305.313223708] [vigia]: obstaculo a 0.30 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262305.325108530] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262305.348048370] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262307.327907181] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262307.328722778] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262308.854033033] [vigia]: obstaculo a 0.30 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262308.860507050] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262308.884314603] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262310.864396068] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262310.865194433] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262312.434116196] [vigia]: obstaculo a 0.30 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262312.440787563] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262312.466158982] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262314.444811060] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262314.445752825] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262316.076490836] [vigia]: obstaculo a 0.26 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262316.084408337] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262316.119086437] [vigia]: goal cancelado (pelo vigia)
+[INFO] [1796262318.085677246] [vigia]: espera cumprida; retomando o MESMO objetivo
+[INFO] [1796262318.091979396] [vigia]: enviando objetivo (3.10, 2.50, 0.00) com arvore /home/joao/projeto-pb/ros2_ws/install/aula16_arvore/share/aula16_arvore/arvores/com_espera.xml
+[WARN] [1796262319.720769000] [vigia]: obstaculo a 0.26 m (< 0.50 m): cancelando o objetivo
+[INFO] [1796262319.724854044] [vigia]: cancelamento aceito (1 goal em cancelamento); esperando 2.0 s
+[INFO] [1796262319.753126615] [vigia]: goal cancelado (pelo vigia)

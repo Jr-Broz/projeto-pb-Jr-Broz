@@ -1,0 +1,44 @@
+arquivo       : /home/joao/projeto-pb/docs/evidencias/tp4/sessao.csv
+amostras      : 645 linhas, 10.0 Hz, 65.5 s de sessao
+estados vistos: esperando, navegando
+
+LIMIARES (declarados no topo do medir_sessao.py, antes de medir)
+  obstaculo   : 0.50 m          espera alvo : 2.00 s (+- 0.25 s)
+  parado      : |v| < 0.005 m/s E |w| < 0.005 rad/s
+  reincidente : dois disparos a menos de 0.60 m um do outro
+  carencia    : 1.5 s depois de cada evento, portao desarmado
+
+DISTANCIA PERCORRIDA -- tres contas, tres numeros
+  integral de |cmd_v| dt      :   3.39 m   <- o que foi mandado andar
+  soma dos passos do /odom    :   2.35 m   <- -30.7% (a deriva de escala)
+  soma dos passos do /amcl    :   2.51 m   <- -26.1%: o tremor do AMCL virou caminho
+  cite a PRIMEIRA ou a segunda. A terceira e armadilha de conta, nao distancia.
+
+ODOMETRIA x AMCL -- o vao entre as duas trajetorias
+  vao final   : 3.04 m
+  vao maximo  : 3.21 m, em t = 18.0 s
+  nao chame isto de erro: o bag nao tem verdade. E a deriva que o
+  AMCL corrigiu -- a mesma coisa que a transformada map -> odom.
+
+MENOR DISTANCIA DO /scan (setor frontal) -- dois numeros
+  na sessao inteira       : 0.260 m, em t = 59.8 s (estado navegando, robo andando)
+  com o portao armado     : 0.260 m, em t = 60.3 s
+  "armado" = navegando, robo andando, fora da carencia. So o
+  segundo numero o vigia comparou com o limiar; o primeiro pode
+  cair parado no destino, na espera ou na carencia.
+
+INTERRUPCOES -- 7 evento(s)
+  #  t disp (s)  /scan (m)  parado (s)  espera (s)  evento (s)  2 s cumpridos  onde (x, y)
+  1      42.37      0.360        1.91        2.01        2.01            sim  (-1.18, -0.40)
+  2      45.98      0.320        1.91        2.01        2.01            sim  (-1.16, -0.40)
+  3      49.65      0.300        1.91        2.01        2.01            sim  (-1.16, -0.41)
+  4      53.17      0.300        1.81        2.01        2.01            sim  (-1.17, -0.42)
+  5      56.76      0.300        1.91        2.01        2.01            sim  (-1.17, -0.42)
+  6      60.38      0.260        1.71        2.01        2.01            sim  (-1.13, -0.50)
+  7      64.06      0.260        1.41        1.51        1.51            NAO  (-1.09, -0.53)
+  tempo parado na sessao inteira: 29.02 s
+
+VEREDITO
+  7 evento(s) -- a sessao de referencia tem 2. Nao e erro, so nao e a mesma sessao.
+  ESPERA FORA DO ALVO em 1 evento(s): 1.51 s. O TP4 pede 2.0 s.
+  REINCIDENCIA: dois disparos no mesmo lugar (t = 42.4 s e 46.0 s; 46.0 s e 49.7 s; 49.7 s e 53.2 s; 53.2 s e 56.8 s; 56.8 s e 60.4 s; 60.4 s e 64.1 s). Obstaculo que nao anda nao se resolve esperando -- veja o README.

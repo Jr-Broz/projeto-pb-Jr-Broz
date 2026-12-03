@@ -1,0 +1,65 @@
+# TP4 item 1 - rota de inspecao das 5 placas via Nav2
+# 02/12/2026, VM Ubuntu 22.04 / ROS 2 Humble / Gazebo Harmonic (motor ogre)
+# bringup: passeio:=false  |  /scan do laser_virtual a ~9 Hz
+# resultado: 5 de 5 waypoints alcancados sem intervencao, em 219 s
+
+[INFO] [1796260264.077748300] [rota]: esperando o servidor navigate_to_pose...
+[INFO] [1796260264.329367756] [rota]: servidor no ar.
+[INFO] [1796260264.330194275] [rota]: [volta 1 ponto 1/5]: indo para (-3.10, 2.50, 3.14)
+[INFO] [1796260264.921288900] [rota]:   faltam 0.0 m  (recuperacoes: 0)
+[INFO] [1796260264.945104669] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796260266.703999953] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796260274.117703090] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796260280.521790049] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796260286.686028346] [rota]: [volta 1 ponto 1/5]: chegou.
+[INFO] [1796260286.690698259] [rota]: [volta 1 ponto 2/5]: indo para (-3.10, -2.50, 3.14)
+[INFO] [1796260286.698285957] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796260286.724617887] [rota]:   faltam 4.8 m  (recuperacoes: 0)
+[INFO] [1796260293.138311918] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796260299.189313004] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796260305.734731977] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796260312.309854746] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796260318.487474018] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796260324.380787911] [rota]: [volta 1 ponto 2/5]: chegou.
+[INFO] [1796260324.381922702] [rota]: [volta 1 ponto 3/5]: indo para (3.10, 2.50, -0.00)
+[INFO] [1796260324.399169393] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796260324.418121111] [rota]:   faltam 7.9 m  (recuperacoes: 0)
+[INFO] [1796260329.508061480] [rota]:   faltam 7.5 m  (recuperacoes: 0)
+[INFO] [1796260329.530848222] [rota]:   faltam 7.5 m  (recuperacoes: 0)
+[INFO] [1796260329.605582307] [rota]:   faltam 7.5 m  (recuperacoes: 0)
+[INFO] [1796260334.583689678] [rota]:   faltam 6.5 m  (recuperacoes: 0)
+[INFO] [1796260334.677019276] [rota]:   faltam 6.5 m  (recuperacoes: 0)
+[INFO] [1796260334.901958317] [rota]:   faltam 6.5 m  (recuperacoes: 0)
+[INFO] [1796260339.807734826] [rota]:   faltam 6.7 m  (recuperacoes: 0)
+[INFO] [1796260340.812762279] [rota]:   faltam 6.5 m  (recuperacoes: 0)
+[INFO] [1796260340.815041408] [rota]:   faltam 6.8 m  (recuperacoes: 0)
+[INFO] [1796260343.903219076] [rota]:   faltam 0.0 m  (recuperacoes: 1)
+[INFO] [1796260344.441461097] [rota]:   faltam 10.7 m  (recuperacoes: 1)
+[INFO] [1796260345.472358610] [rota]:   faltam 12.5 m  (recuperacoes: 1)
+[INFO] [1796260346.510696846] [rota]:   faltam 0.0 m  (recuperacoes: 2)
+[INFO] [1796260359.436752920] [rota]:   faltam 4.3 m  (recuperacoes: 9)
+[INFO] [1796260366.605929349] [rota]:   faltam 3.4 m  (recuperacoes: 9)
+[INFO] [1796260370.615551705] [rota]:   faltam 2.5 m  (recuperacoes: 9)
+[INFO] [1796260373.623986074] [rota]:   faltam 1.5 m  (recuperacoes: 9)
+[INFO] [1796260378.295318141] [rota]:   faltam 0.5 m  (recuperacoes: 9)
+[INFO] [1796260383.401340510] [rota]: [volta 1 ponto 3/5]: chegou.
+[INFO] [1796260383.402458743] [rota]: [volta 1 ponto 4/5]: indo para (3.10, -2.50, -0.00)
+[INFO] [1796260383.406109868] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796260383.432527655] [rota]:   faltam 4.8 m  (recuperacoes: 0)
+[INFO] [1796260387.529430036] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796260393.903115993] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796260399.817972290] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796260406.408359925] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796260412.858211064] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796260418.645596714] [rota]: [volta 1 ponto 4/5]: chegou.
+[INFO] [1796260418.646934700] [rota]: [volta 1 ponto 5/5]: indo para (-0.00, 2.10, 1.57)
+[INFO] [1796260418.654423431] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796260418.671052567] [rota]:   faltam 5.6 m  (recuperacoes: 0)
+[INFO] [1796260421.433254966] [rota]:   faltam 5.5 m  (recuperacoes: 0)
+[INFO] [1796260427.634943916] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796260433.862618213] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796260440.213620198] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796260468.360004646] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796260478.546404036] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796260483.097409095] [rota]: [volta 1 ponto 5/5]: chegou.
+[INFO] [1796260483.098020673] [rota]: volta 1 concluida.
