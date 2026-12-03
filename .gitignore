@@ -2,9 +2,3 @@
 # ---- TP2: pesos de modelo não vão para o git (regra da disciplina) ----
 models/
 *.onnx
-*.pt
-dataset/
-ros2_ws/build/
-ros2_ws/install/
-ros2_ws/log/
-__pycache__/

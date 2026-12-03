@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════════
+#  bridge.yaml — tradução Gazebo ↔ ROS 2
+#
+#  No Gazebo Harmonic os sensores NÃO publicam em tópicos ROS. Eles
+#  publicam em tópicos do Gazebo, e esta tabela diz ao ros_gz_bridge o
+#  que traduzir, para qual nome ROS, e em que direção.
+#
+#  direction:
+#    GZ_TO_ROS   o Gazebo produz, o ROS consome (sensores, odometria)
+#    ROS_TO_GZ   o ROS produz, o Gazebo consome (comandos de velocidade)
+#
+#  A imagem da câmera NÃO está aqui de propósito: ela vai pelo
+#  ros_gz_image, que é bem mais leve para imagem do que o bridge
+#  genérico. Numa VM de 2 núcleos essa diferença aparece.
+# ═══════════════════════════════════════════════════════════════════
+
+# ── relógio ────────────────────────────────────────────────────────
+# Precisa vir primeiro. Com use_sim_time ligado, todo nó ROS espera
+# por /clock antes de carimbar qualquer mensagem; sem ele o sistema
+# sobe e parece travado, sem erro nenhum.
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# ── lidar ──────────────────────────────────────────────────────────
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# ── IMU ────────────────────────────────────────────────────────────
+- ros_topic_name: "/imu/data"
+  gz_topic_name: "/imu/data"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+
+# ── odometria ──────────────────────────────────────────────────────
+- ros_topic_name: "/odom"
+  gz_topic_name: "/odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+# ── TF odom → base_footprint ───────────────────────────────────────
+# Quem publica esta TF é o plugin de tração diferencial, não o
+# robot_state_publisher. O RSP só sabe das juntas do URDF; de onde o
+# robô está no mundo, só a odometria sabe.
+- ros_topic_name: "/tf"
+  gz_topic_name: "/model/aracne_bot/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# ── estado das juntas ──────────────────────────────────────────────
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+# ── comando de velocidade ──────────────────────────────────────────
+# A única de mão inversa: o teleop publica, o Gazebo obedece.
+- ros_topic_name: "/cmd_vel"
+  gz_topic_name: "/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ

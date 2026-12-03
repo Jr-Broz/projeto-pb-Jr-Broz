@@ -57,6 +57,7 @@ def generate_launch_description():
         # transformacoes e tudo aparece empilhado na origem.
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              name='robot_state_publisher', output='screen',
+             parameters=[{'robot_description': Command(['cat ', urdf])}]),
              parameters=[{'robot_description': ParameterValue(
                  Command(['cat ', urdf]), value_type=str)}]),
 

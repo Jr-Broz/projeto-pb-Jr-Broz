@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<!-- ==================================================================
+     sala_aracne.sdf  =  o ambiente de inspecao do ARACNE.
+
+     Sala de 10 x 8 m com duas obstrucoes internas e cinco placas, uma
+     por especie. A foto de cada especie e a TEXTURA da face da frente
+     da placa: e o equivalente simulado da folha impressa que o projeto
+     ja usava com a webcam real. A camera do robo le pixels, e pixels
+     sao pixels — o pipeline de percepcao do TP2 nao precisa saber se a
+     imagem veio do Gazebo ou da Logitech.
+
+     As fotos sao do conjunto de VALIDACAO do classificador, nunca do
+     treino, pela mesma razao de sempre: imagem de treino o modelo
+     acerta por ter decorado.
+     ================================================================== -->
+<sdf version="1.9">
+  <world name="sala_aracne">
+
+    <physics name="passo" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- Sem este sistema a camera e o lidar existem no modelo mas nunca
+         publicam. E a falha mais comum ao migrar do Classic, porque la
+         o sensor se virava sozinho. -->
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sol">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+    <!-- Luz ambiente alta de proposito: sem sombra e com cena clara, o
+         classificador trabalha perto da condicao em que foi medido. -->
+    <scene>
+      <ambient>0.75 0.75 0.75 1</ambient>
+      <background>0.85 0.88 0.92 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <model name="chao">
+      <static>true</static>
+      <link name="l">
+        <collision name="c">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.45 0.45 0.47 1</ambient>
+            <diffuse>0.45 0.45 0.47 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="parede_norte">
+      <static>true</static>
+      <pose>0 4 1.25 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>10 0.15 2.5</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>10 0.15 2.5</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="parede_sul">
+      <static>true</static>
+      <pose>0 -4 1.25 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>10 0.15 2.5</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>10 0.15 2.5</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="parede_leste">
+      <static>true</static>
+      <pose>5 0 1.25 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>0.15 8 2.5</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.15 8 2.5</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="parede_oeste">
+      <static>true</static>
+      <pose>-5 0 1.25 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>0.15 8 2.5</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.15 8 2.5</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="parede_bloco_a">
+      <static>true</static>
+      <pose>-1.5 1.2 0.5 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>1.2 0.6 1.0</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>1.2 0.6 1.0</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="parede_bloco_b">
+      <static>true</static>
+      <pose>2.0 -1.5 0.5 0 0 0</pose>
+      <link name="l">
+        <visual name="v">
+          <geometry><box><size>0.6 1.6 1.0</size></box></geometry>
+          <material><ambient>0.75 0.73 0.70 1</ambient>
+            <diffuse>0.75 0.73 0.70 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.6 1.6 1.0</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://placa_viuva_negra</uri>
+      <name>placa_viuva_negra</name>
+      <pose>-4.3  2.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://placa_tarantula_azul</uri>
+      <name>placa_tarantula_azul</name>
+      <pose>-4.3 -2.5 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://placa_joelho_vermelho</uri>
+      <name>placa_joelho_vermelho</name>
+      <pose> 4.3  2.5 0 0 0 3.14159</pose>
+    </include>
+    <include>
+      <uri>model://placa_aranha_espinhosa</uri>
+      <name>placa_aranha_espinhosa</name>
+      <pose> 4.3 -2.5 0 0 0 3.14159</pose>
+    </include>
+    <include>
+      <uri>model://placa_jardim_amarela</uri>
+      <name>placa_jardim_amarela</name>
+      <pose> 0.0  3.3 0 0 0 -1.5708</pose>
+    </include>
+
+  </world>
+</sdf>

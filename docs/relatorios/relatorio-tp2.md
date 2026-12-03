@@ -1,9 +1,8 @@
 # Relatório TP2 — ARACNE
 
 **Aluno:** João Rafael Broz dos Santos · **Disciplina:** Projeto de Bloco — Sistemas Robóticos
-**Professor:** Dácio Moreira de Souza · **Data:** 12/10/2026
+**Professor:** Dácio Moreira de Souza · **Data:** [dd/mm/2026]
 **Repositório:** https://github.com/Jr-Broz/projeto-pb-Jr-Broz · **Tag:** `tp2`
-**Vídeo:** https://www.youtube.com/watch?v=Ysj4WVNpgzs
 
 ---
 
@@ -89,7 +88,7 @@ varredura de 15 s a 10 Hz reportaria 150 "detecções" de uma aranha só.
 **Evidências:** `acao-completa.txt`, `acao-cancelada.txt`,
 `acao_simultanea.png`, `acao_cancelamento.png`
 
-**Resultados observados:** taxa medida em `/aracne/deteccoes` com `ros2 topic hz`: **6,97 Hz** (min 0,096 s, max 0,275 s, desvio 0,033 s). A varredura de 12 s processou 88 frames a 7,30 fps médios, com 2 alvos únicos rastreados. Evidência: `docs/evidencias/tp2/deteccoes-topico.txt`.
+**Resultados observados:** [PREENCHA COM OS SEUS NÚMEROS]
 
 | Execução | Duração pedida | Duração real | Frames | Alvos únicos | Feedbacks |
 |---|---|---|---|---|---|
@@ -380,10 +379,11 @@ TP1. Ele também serve de baseline clássico contra o detector aprendido.
    trocas de id.
 4. **Oclusão acima de 12 frames encerra a trilha.** É parâmetro
    (`rastreio_max_sumido`), mas o valor certo depende da cena.
-5. **Inferência em CPU.** O campo `tempo_inferencia_ms` da `ListaDeteccoes` registrou **2,64 ms** por frame. Note que esta medida é do detector HSV, não do YOLO — ver a limitação 8.
+5. **Inferência em CPU.** [PREENCHA com o tempo que você mediu, do campo
+   `tempo_inferencia_ms`] ms por frame limita a taxa útil.
 6. **URDF não foi carregado no Gazebo ainda** — os plugins estão
    escritos mas só serão exercitados no TP3.
-7. **A webcam não se desanexou da VM desta vez**, ao contrário do TP1.
+7. [PREENCHA se a webcam voltou a se desanexar, como no TP1]
 
 ---
 
@@ -392,34 +392,48 @@ TP1. Ele também serve de baseline clássico contra o detector aprendido.
 **Ferramenta:** Claude (Anthropic).
 
 **Onde foi usada:**
-- Escrita do código dos nós, do rastreador, das interfaces customizadas
-  e da primeira versão deste relatório. O assistente propôs as soluções
-  técnicas — filtro de Kalman, histerese de limiar, callback group
-  reentrante, valores sentinela no serviço — e explicou o motivo de
-  cada uma; eu revisei, questionei e decidi o que entrava.
-- Depuração: quando algo quebrou, eu trouxe os logs e o assistente
-  localizou a causa.
+- - Escrita da maior parte do código deste TP3, em conversa: o nó `laser_virtual.py`
+  que produz o `/scan` por raycast, o navegador reativo `passeio.py`, o
+  `segmentador.py` com os dois detectores, o `bringup.launch.py` e os scripts de
+  diagnóstico.
+- Diagnóstico de falhas: o LiDAR GPU travado em `range_min`, a câmera preta com
+  `ogre2`, o conflito de NumPy entre `onnxruntime` e `python3-opencv`, o
+  `map_saver` que falhava sem `use_sim_time`.
+- Redação deste relatório, a partir dos números que eu medi.
 
 **O que eu fiz sozinho:**
-- Defini o domínio do projeto e as espécies de interesse.
-- Montei o ambiente inteiro: VirtualBox sobre Fedora, inscrição de
-  chave MOK para o Secure Boot aceitar o `vboxdrv`, Extension Pack para
-  a webcam USB, e a criação do meu próprio usuário na VM.
-- Executei todos os builds, testes e a geração das evidências.
-- Dirigi o trabalho: as prioridades, a ordem das tarefas, o que
-  simplificar e o que descartar foram decisões minhas.
-- Decidi o escopo da entrega — o que fecha no TP2 e o que fica para o TP3.
+- Rodei tudo. A IA não teve acesso à minha máquina em nenhum momento: toda
+  execução, todo log e toda medição deste relatório saíram do meu ambiente.
+- Defini o escopo e o ritmo: barrei soluções que viravam dez etapas, segurei o
+  vídeo para o final, e decidi que o YOLO entrava só se não quebrasse o resto.
+- Exigi que as placas tivessem a textura real da aranha — sem isso a simulação
+  não demonstraria nada.
+- Cobrei método quando a IA estava corrigindo o navegador por tentativa em vez
+  de medição. Foi essa cobrança que mudou a abordagem e fez aparecer o problema
+  do LiDAR, que estava escondido debaixo de tudo.
+- Levantei a hipótese do objeto amarelo olhando a simulação com a GUI aberta.
+  Estava errada, mas foi ela que tirou o diagnóstico do terminal cego.
+- Pedi uma forma de ampliar a imagem da câmera. Virou o `ver_camera.py`, e foi
+  com ele que eu vi o robô encostando no poste — sintoma que o log não mostrava
+  e que levou à correção do teste de corredor.
 
 **O que eu verifiquei:**
-- Que as quatro interfaces customizadas aparecem no `ros2 interface list`.
-- Que a action aceita o goal, emite feedback contínuo e devolve métricas
-  parciais quando cancelada no meio (status 5).
-- Que `ros2 param set` altera o comportamento do nó em execução.
-- Que o RViz carrega o URDF com `base_footprint` como fixed frame.
-- Que as evidências não saíram vazias — e quando saíram, mandei refazer.
-  Foi assim que o bug do argumento `modelo:=` vazio no `reproduzir.sh`
-  apareceu: notei que o script parava no `[5/7]`, trouxe o `launch.log`,
-  e a partir dele a causa foi identificada e corrigida.
+- O diagnóstico do LiDAR, com teste controlado: spawnei o meu robô dentro do
+  mundo de fábrica do Gazebo e comparei os dois sensores na mesma cena, no mesmo
+  instante — 7418/10240 feixes válidos no sensor de fábrica contra 0/360 no meu.
+- O mapa do SLAM contra a sala real: 199 × 159 px a 0,05 m/px = 9,95 × 7,95 m,
+  contra 10,00 × 8,00 m construídos. Erro de uma célula do grid.
+- A correção `map → odom` depois de uma volta completa: [−0,010 ; +0,004] m.
+- A escolha do motor de renderização por medição, não por tentativa: brilho
+  médio 0,0 com `ogre2` contra 173,9 com `ogre`.
+- Um erro de instrumentação meu, encontrado e corrigido durante o trabalho: o
+  script de diagnóstico usava o mesmo filtro do robô, e por isso reportava
+  "sensor cego" onde o sintoma real era "todas as leituras no mínimo".
+- Uma análise de FOV que estava errada e foi revertida: a comparação tinha sido
+  feita contra o campo horizontal, mas a imagem é 4:3 e quem limita é o vertical.
+- A árvore de TF e cada frame dela, ao ponto de saber explicar por que `map` e
+  `odom` são separados e por que `camera_optical_frame` existe ocupando o mesmo
+  ponto que `camera_link`.
 
 > A arguição valida a autoria. O que você declarar aqui precisa bater
 > com o que você souber explicar na banca — especialmente a sintonia do
@@ -439,17 +453,3 @@ TP1. Ele também serve de baseline clássico contra o detector aprendido.
 - Segmentação por instância publicando as espécies
 - Início da coleta do dataset das quatro espécies (o classificador é o
   TP4, mas o dataset é o item de maior risco de atraso)
-
-8. **O detector rodou no fallback HSV, não no YOLO.** Os pesos
-   `yolov8n.onnx` não foram baixados a tempo da geração das evidências,
-   e o `deteccao_node` degradou automaticamente para segmentação por
-   cor — comportamento previsto em projeto, visível no campo
-   `modelo: hsv-fallback` de `docs/evidencias/tp2/deteccoes-topico.txt`.
-   Isso significa que as detecções mostradas vêm de limiar em HSV, e
-   não de um modelo aprendido. O rastreamento, a histerese, o filtro de
-   Kalman, a action e a parametrização são exercitados do mesmo jeito,
-   porque todos operam sobre a saída do detector seja ela qual for — mas
-   a comparação de qualidade de detecção entre HSV e YOLO fica para o
-   TP3. A degradação automática é, ela própria, uma decisão de projeto:
-   o sistema continua funcionando sem o peso em vez de falhar na
-   inicialização.
