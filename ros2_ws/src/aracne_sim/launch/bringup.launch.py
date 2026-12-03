@@ -121,6 +121,15 @@ def generate_launch_description():
         parameters=[{'use_sim_time': True,
                      'modelo': LaunchConfiguration('modelo')}])
 
+    # O /scan NAO vem do Gazebo: o gpu_lidar do Harmonic nesta VM devolve
+    # 360/360 feixes travados em range_min. Quem publica /scan e' este no,
+    # que faz raycast sobre a geometria do proprio mundo. Ate hoje ele era
+    # subido a mao num terminal separado -- e sem ele o AMCL nunca atualiza,
+    # nao existe map->base_footprint, e o Nav2 recusa todo goal em 5 ms.
+    laser_node = Node(
+        package=PKG, executable='laser_virtual', name='laser_virtual',
+        output='screen', parameters=[{'use_sim_time': True}])
+
     rviz_node = Node(
         package='rviz2', executable='rviz2', name='rviz2', output='screen',
         condition=IfCondition(rviz),
@@ -141,5 +150,6 @@ def generate_launch_description():
         DeclareLaunchArgument('motor', default_value='ogre2',
                               description='motor de render: ogre2 ou ogre'),
         recursos, gz_com_janela, gz_sem_janela,
-        rsp, spawn, bridge, imagem, passeio_node, vigia_node, rviz_node,
+        rsp, spawn, bridge, imagem, laser_node, passeio_node,
+        vigia_node, rviz_node,
     ])
