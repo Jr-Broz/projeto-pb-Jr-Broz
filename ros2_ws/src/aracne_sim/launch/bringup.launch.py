@@ -147,7 +147,7 @@ def generate_launch_description():
                               description='reconhecer as aranhas na camera'),
         DeclareLaunchArgument('modelo', default_value='',
                               description='caminho do .onnx (vazio = procura)'),
-        DeclareLaunchArgument('motor', default_value='ogre2',
+        DeclareLaunchArgument('motor', default_value='ogre',
                               description='motor de render: ogre2 ou ogre'),
         recursos, gz_com_janela, gz_sem_janela,
         rsp, spawn, bridge, imagem, laser_node, passeio_node,

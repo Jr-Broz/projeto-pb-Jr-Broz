@@ -1,46 +1,63 @@
-# Registro de decisões
+# Decisões do projeto ARACNE
 
-Cada mudança relevante: data, o que mudou, onde, por quê, impacto.
+Registro das escolhas que não são óbvias pelo código, com o motivo.
 
----
+## 1. Cinco espécies, não quatro
 
-## 2026-08-28 — Escolha do domínio: percepção de aracnídeos
+O `PROJETO.md` do TP1 declarava **4 espécies**. O dataset usado no treino tem
+**5 classes**, e é ele que define a saída do modelo. O professor apontou a
+divergência no feedback do TP2 e pediu que uma das duas fosse adotada.
 
-**O que mudou:** definição do domínio do projeto.
-**Onde:** `PROJETO.md`.
-**Por quê:** identificação de aranhas é um problema real de percepção visual
-em ambiente não controlado, com quatro classes visualmente separáveis e
-acervo público de imagens com licença aberta. Exercita o pipeline completo
-(aquisição → segmentação → features → classificação) que a disciplina cobre.
-**Impacto:** define as classes percebidas de todos os TPs seguintes.
+**Decisão: ficam as 5 do dataset.** Mudar para 4 exigiria retreinar o
+classificador descartando uma classe, sem ganho para o projeto. As 5, na ordem
+dos rótulos (que é a ordem alfabética das pastas do dataset, e por isso não
+pode mudar):
 
----
+| # | Classe do dataset | Nome em português |
+|---|---|---|
+| 0 | Black Widow | Viúva-negra |
+| 1 | Blue Tarantula | Tarântula-azul |
+| 2 | Red Knee Tarantula | Caranguejeira-joelho-vermelho |
+| 3 | Spiny-backed Orb-weaver | Aranha-espinhosa |
+| 4 | Yellow Garden Spider | Aranha-de-jardim-amarela |
 
-## 2026-08-28 — Ambiente: [PREENCHA COM A ROTA QUE VOCÊ ESCOLHEU]
+## 2. Taxonomia: duas atribuições são inferência, não dado
 
-**O que mudou:** [ex.: adoção de container Docker `osrf/ros:humble-desktop`
-em vez de VirtualBox.]
-**Onde:** `TUTORIAL.md`, `scripts/setup.sh`.
-**Por quê:** [ex.: host é Fedora com 8 GB de RAM; o tempo disponível para
-montar o ambiente na data da entrega não comportava instalação completa de VM.
-A imagem oficial do ROS 2 é Ubuntu 22.04 com Python 3.10 — mesma base das
-rotas oficiais.]
-**Impacto:** [ex.: perde paridade exata com o laboratório. Migração para
-VirtualBox planejada antes do TP2. Declarado no relatório do TP1.]
+O nó `vigia` publica a ficha taxonômica em `/aracne/ficha`. A tabela foi montada
+a partir dos **nomes comuns** das pastas do dataset, e duas entradas merecem
+ressalva explícita:
 
-> **APAGUE ESTA ENTRADA se você usou VirtualBox** — nesse caso não houve
-> desvio nenhum e não há o que declarar.
+**"Blue Tarantula" é ambíguo.** O nome comum é usado tanto para
+*Poecilotheria metallica* (gooty sapphire) quanto para
+*Chromatopelma cyaneopubescens* (greenbottle blue). Adotei a primeira por ser o
+uso mais frequente. **Isto é uma escolha, não uma verificação**: o dataset não
+documenta a espécie, apenas o nome comum.
 
----
+**"Red Knee Tarantula" mudou de nome.** A espécie era classificada como
+*Brachypelma smithi* até uma revisão taxonômica recente; o nome aceito hoje é
+*Brachypelma hamorii*. Muitos datasets ainda usam o antigo. Adotei o atual.
 
-## 2026-08-28 — Taxonomia resolvida por tabela, não pelo modelo
+Ordem, classe e filo são comuns às cinco e não têm ambiguidade: Araneae,
+Arachnida, Arthropoda.
 
-**O que mudou:** o classificador prediz apenas a espécie; a linhagem
-taxonômica vem de `config/taxonomy.json`.
-**Onde:** `PROJETO.md`, `ros2_ws/src/percepcao_aracnideos/config/taxonomy.json`.
-**Por quê:** dada a espécie, reino/filo/subfilo/classe/ordem/família/gênero
-são consequência lógica, não inferência. Uma rede com oito saídas
-correlacionadas desperdiça capacidade e permite predições internamente
-inconsistentes.
-**Impacto:** simplifica a cabeça de classificação e garante coerência
-taxonômica por construção.
+## 3. Motor de renderização: `ogre`, não `ogre2`
+
+O `bringup.launch.py` tem `motor:=ogre` como padrão. O `ogre2`, que é o padrão
+do Gazebo, entrega **imagem totalmente preta** nesta VM — brilho médio medido
+0,0 contra 173,9 com o `ogre` —, e sem nenhuma mensagem de erro no log. Quem
+clonar e rodar o comando do README com o padrão do Gazebo veria a câmera morta
+sem saber por quê.
+
+## 4. Onde mora o classificador
+
+`models/` e `*.onnx` estão no `.gitignore`, conforme a regra da disciplina sobre
+arquivos grandes. O modelo é instalado pelo pacote a partir de
+`src/aracne_sim/modelo/`, e o nó `vigia` o procura primeiro no `share/` do
+pacote instalado. O link público está no `ARTEFATOS.md`.
+
+## 5. O `/scan` é sintético
+
+Produzido por raycast analítico sobre a geometria do mundo, não pelo `gpu_lidar`
+do Gazebo, que nesta VM devolve 360 de 360 feixes travados em `range_min`. O
+diagnóstico, com o teste controlado que o comprova, está no relatório do TP3,
+seção 6.1.

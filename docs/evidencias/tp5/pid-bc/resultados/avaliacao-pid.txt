@@ -1,0 +1,27 @@
+  ep  0 semente 100: arrive_dest  passos  461  rota 0.991  vel  38.1 km/h  erro lat medio 0.03 m  (0.5 s)
+  ep  1 semente 101: arrive_dest  passos  471  rota 0.991  vel  38.3 km/h  erro lat medio 0.02 m  (0.5 s)
+  ep  2 semente 102: arrive_dest  passos  446  rota 0.991  vel  38.1 km/h  erro lat medio 0.02 m  (0.4 s)
+  ep  3 semente 103: arrive_dest  passos  611  rota 0.994  vel  38.6 km/h  erro lat medio 0.02 m  (0.6 s)
+  ep  4 semente 104: arrive_dest  passos  465  rota 0.991  vel  38.3 km/h  erro lat medio 0.02 m  (0.5 s)
+  ep  5 semente 105: arrive_dest  passos  337  rota 0.988  vel  37.5 km/h  erro lat medio 0.03 m  (0.3 s)
+  ep  6 semente 106: arrive_dest  passos  470  rota 0.992  vel  38.1 km/h  erro lat medio 0.02 m  (0.5 s)
+  ep  7 semente 107: arrive_dest  passos  382  rota 0.990  vel  37.9 km/h  erro lat medio 0.02 m  (0.4 s)
+  ep  8 semente 108: arrive_dest  passos  334  rota 0.985  vel  37.5 km/h  erro lat medio 0.03 m  (0.3 s)
+  ep  9 semente 109: arrive_dest  passos  437  rota 0.990  vel  38.0 km/h  erro lat medio 0.02 m  (0.5 s)
+
+**pid kp=0.5 ki=0 kd=0 olhar=5, alvo 40 km/h, trafego 0** -- 10 episodios, sementes 100 a 109
+
+| medida | valor |
+|---|---|
+| concluiu | 10 de 10 |
+| colidiu | 0 de 10 |
+| saiu_da_pista | 0 de 10 |
+| vel_media | 38.0 +- 0.3 |
+| passos | 441 +- 80 |
+| recompensa | 495.8 +- 92.7 |
+| fracao_rota | 0.990 +- 0.002 |
+| erro_lat_medio_m | 0.021 +- 0.004 |
+| erro_lat_max_m | 0.244 +- 0.122 |
+| var_direcao | 0.010 +- 0.004 |
+
+media +- desvio-padrao amostral (n-1) sobre os episodios

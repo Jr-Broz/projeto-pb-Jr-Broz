@@ -1,0 +1,109 @@
+nohup: ignoring input
+treino PPO: highway-fast-v0, alvo 300000 passos (faltam 300000), semente 7, torch com 1 thread(s)
+hiperparametros: lr 0.0005, n_steps 768, lote 64, epocas 10, gamma 0.8, rede [256, 256]
+dispositivo: pedido cpu, em uso cpu (torch 2.14.1+cpu)
+a primeira linha de progresso sai em 60 s; Ctrl+C interrompe e o ultimo checkpoint fica em /home/broz/pb-tp5/ppo-treino/checkpoints
+passos    1810/300000   30.2 passos/s  decorrido 1min 00s  falta ~2h44min  ultimos 20 ep: recompensa 9.44, bateu 90%
+passos    3612/300000   30.1 passos/s  decorrido 2min 00s  falta ~2h44min  ultimos 20 ep: recompensa 13.86, bateu 60%
+passos    5299/300000   29.4 passos/s  decorrido 3min 00s  falta ~2h46min  ultimos 20 ep: recompensa 17.46, bateu 40%
+passos    7119/300000   29.7 passos/s  decorrido 4min 00s  falta ~2h44min  ultimos 20 ep: recompensa 20.10, bateu 20%
+passos    8772/300000   29.2 passos/s  decorrido 5min 00s  falta ~2h46min  ultimos 20 ep: recompensa 19.30, bateu 35%
+passos   10470/300000   29.1 passos/s  decorrido 6min 00s  falta ~2h45min  ultimos 20 ep: recompensa 19.00, bateu 25%
+passos   12373/300000   29.5 passos/s  decorrido 7min 00s  falta ~2h42min  ultimos 20 ep: recompensa 17.07, bateu 50%
+passos   14167/300000   29.5 passos/s  decorrido 8min 00s  falta ~2h41min  ultimos 20 ep: recompensa 18.79, bateu 35%
+passos   15914/300000   29.5 passos/s  decorrido 9min 00s  falta ~2h40min  ultimos 20 ep: recompensa 17.63, bateu 45%
+passos   17476/300000   29.1 passos/s  decorrido 10min 00s  falta ~2h41min  ultimos 20 ep: recompensa 19.39, bateu 35%
+passos   19015/300000   28.8 passos/s  decorrido 11min 00s  falta ~2h42min  ultimos 20 ep: recompensa 19.77, bateu 35%
+passos   20677/300000   28.7 passos/s  decorrido 12min 00s  falta ~2h42min  ultimos 20 ep: recompensa 21.44, bateu 10%
+passos   22342/300000   28.6 passos/s  decorrido 13min 00s  falta ~2h41min  ultimos 20 ep: recompensa 15.80, bateu 60%
+passos   23807/300000   28.3 passos/s  decorrido 14min 00s  falta ~2h42min  ultimos 20 ep: recompensa 19.61, bateu 35%
+passos   25360/300000   28.2 passos/s  decorrido 15min 00s  falta ~2h42min  ultimos 20 ep: recompensa 19.92, bateu 35%
+passos   26964/300000   28.1 passos/s  decorrido 16min 00s  falta ~2h42min  ultimos 20 ep: recompensa 16.71, bateu 45%
+eino/checkpoints
+passos   21477/300000   24.6 passos/s  decorrido 1min 00s  falta ~3h08min  ultimos 20 ep: recompensa 20.06, bateu 20%
+passos   23032/300000   25.3 passos/s  decorrido 2min 00s  falta ~3h02min  ultimos 20 ep: recompensa 20.16, bateu 35%
+passos   24609/300000   25.6 passos/s  decorrido 3min 00s  falta ~2h59min  ultimos 20 ep: recompensa 17.12, bateu 50%
+retomando de /home/broz/pb-tp5/ppo-treino/checkpoints/ppo_20000_steps.zip: 20000 passos ja feitos
+treino PPO: highway-fast-v0, alvo 300000 passos (faltam 280000), semente 7, torch com 1 thread(s)
+hiperparametros: lr 0.0005, n_steps 768, lote 64, epocas 10, gamma 0.8, rede [256, 256]
+dispositivo: pedido cpu, em uso cpu (torch 2.14.1+cpu)
+a primeira linha de progresso sai em 60 s; Ctrl+C interrompe e o ultimo checkpoint fica em /home/broz/pb-tp5/ppo-treino/checkpoints
+passos   21741/300000   29.0 passos/s  decorrido 1min 00s  falta ~2h39min  ultimos 20 ep: recompensa 22.07, bateu 15%
+passos   23424/300000   28.5 passos/s  decorrido 2min 00s  falta ~2h41min  ultimos 20 ep: recompensa 19.77, bateu 35%
+retomando de /home/broz/pb-tp5/ppo-treino/checkpoints/ppo_20000_steps.zip: 20000 passos ja feitos
+treino PPO: highway-fast-v0, alvo 300000 passos (faltam 280000), semente 7, torch com 1 thread(s)
+hiperparametros: lr 0.0005, n_steps 768, lote 64, epocas 10, gamma 0.8, rede [256, 256]
+dispositivo: pedido cpu, em uso cpu (torch 2.14.1+cpu)
+a primeira linha de progresso sai em 60 s; Ctrl+C interrompe e o ultimo checkpoint fica em /home/broz/pb-tp5/ppo-treino/checkpoints
+passos   21695/300000   28.2 passos/s  decorrido 1min 00s  falta ~2h44min  ultimos 20 ep: recompensa 21.88, bateu 15%
+passos   23451/300000   28.8 passos/s  decorrido 2min 00s  falta ~2h40min  ultimos 20 ep: recompensa 20.04, bateu 30%
+retomando de /home/broz/pb-tp5/ppo-treino/checkpoints/ppo_20000_steps.zip: 20000 passos ja feitos
+treino PPO: highway-fast-v0, alvo 300000 passos (faltam 280000), semente 7, torch com 1 thread(s)
+hiperparametros: lr 0.0005, n_steps 768, lote 64, epocas 10, gamma 0.8, rede [256, 256]
+dispositivo: pedido cpu, em uso cpu (torch 2.14.1+cpu)
+a primeira linha de progresso sai em 60 s; Ctrl+C interrompe e o ultimo checkpoint fica em /home/broz/pb-tp5/ppo-treino/checkpoints
+passos   21578/300000   26.3 passos/s  decorrido 1min 00s  falta ~2h56min  ultimos 20 ep: recompensa 19.85, bateu 20%
+passos   23016/300000   25.1 passos/s  decorrido 2min 00s  falta ~3h03min  ultimos 20 ep: recompensa 20.11, bateu 35%
+passos   24707/300000   26.1 passos/s  decorrido 3min 00s  falta ~2h55min  ultimos 20 ep: recompensa 16.50, bateu 50%
+passos   26419/300000   26.7 passos/s  decorrido 4min 00s  falta ~2h50min  ultimos 20 ep: recompensa 19.07, bateu 35%
+passos   28202/300000   27.3 passos/s  decorrido 5min 00s  falta ~2h45min  ultimos 20 ep: recompensa 18.20, bateu 40%
+passos   29939/300000   27.6 passos/s  decorrido 6min 00s  falta ~2h43min  ultimos 20 ep: recompensa 18.03, bateu 50%
+passos   31618/300000   27.7 passos/s  decorrido 7min 00s  falta ~2h41min  ultimos 20 ep: recompensa 17.88, bateu 40%
+passos   33423/300000   28.0 passos/s  decorrido 8min 00s  falta ~2h38min  ultimos 20 ep: recompensa 19.27, bateu 35%
+passos   35254/300000   28.2 passos/s  decorrido 9min 00s  falta ~2h36min  ultimos 20 ep: recompensa 20.11, bateu 30%
+passos   37091/300000   28.5 passos/s  decorrido 10min 00s  falta ~2h33min  ultimos 20 ep: recompensa 20.24, bateu 30%
+passos   39033/300000   28.8 passos/s  decorrido 11min 00s  falta ~2h30min  ultimos 20 ep: recompensa 21.05, bateu 15%
+passos   40779/300000   28.9 passos/s  decorrido 12min 00s  falta ~2h29min  ultimos 20 ep: recompensa 18.28, bateu 45%
+passos   42528/300000   28.9 passos/s  decorrido 13min 00s  falta ~2h28min  ultimos 20 ep: recompensa 18.60, bateu 35%
+passos   44129/300000   28.7 passos/s  decorrido 14min 00s  falta ~2h28min  ultimos 20 ep: recompensa 17.41, bateu 45%
+passos   45669/300000   28.5 passos/s  decorrido 15min 00s  falta ~2h28min  ultimos 20 ep: recompensa 21.16, bateu 20%
+passos   47192/300000   28.3 passos/s  decorrido 16min 00s  falta ~2h28min  ultimos 20 ep: recompensa 19.03, bateu 30%
+passos   48755/300000   28.2 passos/s  decorrido 17min 00s  falta ~2h28min  ultimos 20 ep: recompensa 16.75, bateu 45%
+passos   50267/300000   28.0 passos/s  decorrido 18min 00s  falta ~2h28min  ultimos 20 ep: recompensa 20.57, bateu 35%
+passos   51772/300000   27.9 passos/s  decorrido 19min 00s  falta ~2h28min  ultimos 20 ep: recompensa 20.31, bateu 25%
+passos   53293/300000   27.7 passos/s  decorrido 20min 00s  falta ~2h28min  ultimos 20 ep: recompensa 20.99, bateu 20%
+passos   54808/300000   27.6 passos/s  decorrido 21min 00s  falta ~2h27min  ultimos 20 ep: recompensa 19.40, bateu 30%
+passos   56440/300000   27.6 passos/s  decorrido 22min 00s  falta ~2h27min  ultimos 20 ep: recompensa 18.81, bateu 35%
+passos   58337/300000   27.8 passos/s  decorrido 23min 00s  falta ~2h25min  ultimos 20 ep: recompensa 20.24, bateu 35%
+passos   60287/300000   28.0 passos/s  decorrido 24min 00s  falta ~2h22min  ultimos 20 ep: recompensa 17.75, bateu 35%
+passos   62192/300000   28.1 passos/s  decorrido 25min 00s  falta ~2h20min  ultimos 20 ep: recompensa 19.68, bateu 30%
+passos   63376/300000   27.8 passos/s  decorrido 26min 00s  falta ~2h21min  ultimos 20 ep: recompensa 16.93, bateu 65%
+passos   64730/300000   27.6 passos/s  decorrido 27min 01s  falta ~2h22min  ultimos 20 ep: recompensa 17.07, bateu 50%
+passos   66596/300000   27.7 passos/s  decorrido 28min 01s  falta ~2h20min  ultimos 20 ep: recompensa 19.89, bateu 40%
+passos   67981/300000   27.6 passos/s  decorrido 29min 01s  falta ~2h20min  ultimos 20 ep: recompensa 16.14, bateu 50%
+passos   69005/300000   27.2 passos/s  decorrido 30min 01s  falta ~2h21min  ultimos 20 ep: recompensa 21.76, bateu 15%
+passos   70528/300000   27.2 passos/s  decorrido 31min 01s  falta ~2h20min  ultimos 20 ep: recompensa 16.32, bateu 55%
+passos   72394/300000   27.3 passos/s  decorrido 32min 01s  falta ~2h19min  ultimos 20 ep: recompensa 16.47, bateu 55%
+passos   74286/300000   27.4 passos/s  decorrido 33min 01s  falta ~2h17min  ultimos 20 ep: recompensa 19.38, bateu 35%
+passos   76126/300000   27.5 passos/s  decorrido 34min 01s  falta ~2h15min  ultimos 20 ep: recompensa 19.01, bateu 35%
+passos   77992/300000   27.6 passos/s  decorrido 35min 01s  falta ~2h14min  ultimos 20 ep: recompensa 20.85, bateu 25%
+passos   79898/300000   27.7 passos/s  decorrido 36min 01s  falta ~2h12min  ultimos 20 ep: recompensa 21.86, bateu 10%
+passos   81727/300000   27.8 passos/s  decorrido 37min 01s  falta ~2h10min  ultimos 20 ep: recompensa 20.83, bateu 30%
+passos   83571/300000   27.9 passos/s  decorrido 38min 01s  falta ~2h09min  ultimos 20 ep: recompensa 19.47, bateu 25%
+passos   85414/300000   27.9 passos/s  decorrido 39min 01s  falta ~2h07min  ultimos 20 ep: recompensa 19.16, bateu 35%
+passos   87269/300000   28.0 passos/s  decorrido 40min 01s  falta ~2h06min  ultimos 20 ep: recompensa 19.73, bateu 25%
+passos   89224/300000   28.1 passos/s  decorrido 41min 01s  falta ~2h04min  ultimos 20 ep: recompensa 16.32, bateu 60%
+passos   91179/300000   28.2 passos/s  decorrido 42min 01s  falta ~2h03min  ultimos 20 ep: recompensa 20.58, bateu 40%
+passos   93134/300000   28.3 passos/s  decorrido 43min 01s  falta ~2h01min  ultimos 20 ep: recompensa 19.33, bateu 35%
+passos   95102/300000   28.4 passos/s  decorrido 44min 01s  falta ~2h00min  ultimos 20 ep: recompensa 20.40, bateu 30%
+passos   97063/300000   28.5 passos/s  decorrido 45min 01s  falta ~1h58min  ultimos 20 ep: recompensa 19.86, bateu 20%
+passos   99006/300000   28.6 passos/s  decorrido 46min 01s  falta ~1h57min  ultimos 20 ep: recompensa 21.75, bateu 20%
+passos  100947/300000   28.7 passos/s  decorrido 47min 01s  falta ~1h55min  ultimos 20 ep: recompensa 19.01, bateu 40%
+passos  102871/300000   28.8 passos/s  decorrido 48min 01s  falta ~1h54min  ultimos 20 ep: recompensa 17.44, bateu 40%
+passos  104731/300000   28.8 passos/s  decorrido 49min 01s  falta ~1h52min  ultimos 20 ep: recompensa 19.76, bateu 25%
+passos  106582/300000   28.9 passos/s  decorrido 50min 01s  falta ~1h51min  ultimos 20 ep: recompensa 19.23, bateu 40%
+passos  108474/300000   28.9 passos/s  decorrido 51min 01s  falta ~1h50min  ultimos 20 ep: recompensa 15.09, bateu 65%
+passos  110394/300000   29.0 passos/s  decorrido 52min 01s  falta ~1h49min  ultimos 20 ep: recompensa 18.60, bateu 50%
+passos  112263/300000   29.0 passos/s  decorrido 53min 01s  falta ~1h47min  ultimos 20 ep: recompensa 20.77, bateu 25%
+passos  114131/300000   29.0 passos/s  decorrido 54min 01s  falta ~1h46min  ultimos 20 ep: recompensa 20.87, bateu 25%
+passos  115882/300000   29.0 passos/s  decorrido 55min 01s  falta ~1h45min  ultimos 20 ep: recompensa 21.08, bateu 35%
+passos  117611/300000   29.0 passos/s  decorrido 56min 01s  falta ~1h44min  ultimos 20 ep: recompensa 18.29, bateu 45%
+passos  119380/300000   29.0 passos/s  decorrido 57min 01s  falta ~1h43min  ultimos 20 ep: recompensa 17.49, bateu 55%
+passos  121189/300000   29.1 passos/s  decorrido 58min 01s  falta ~1h42min  ultimos 20 ep: recompensa 19.78, bateu 35%
+passos  122986/300000   29.1 passos/s  decorrido 59min 01s  falta ~1h41min  ultimos 20 ep: recompensa 20.58, bateu 20%
+passos  124609/300000   29.0 passos/s  decorrido 1h00min  falta ~1h40min  ultimos 20 ep: recompensa 19.77, bateu 40%
+passos  126465/300000   29.1 passos/s  decorrido 1h01min  falta ~1h39min  ultimos 20 ep: recompensa 20.11, bateu 30%
+passos  128226/300000   29.1 passos/s  decorrido 1h02min  falta ~1h38min  ultimos 20 ep: recompensa 20.95, bateu 30%
+passos  130001/300000   29.1 passos/s  decorrido 1h03min  falta ~1h37min  ultimos 20 ep: recompensa 21.87, bateu 20%
+passos  131841/300000   29.1 passos/s  decorrido 1h04min  falta ~1h36min  ultimos 20 ep: recompensa 19.18, bateu 40%
+passos  133665/300000   29.1 passos/s  decorrido 1h05min  falta ~1h35min  ultimos 20 ep: recompensa 20.80, bateu 30%

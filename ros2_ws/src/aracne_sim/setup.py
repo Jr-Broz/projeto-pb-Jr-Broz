@@ -33,6 +33,7 @@ setup(
         ('share/' + pacote + '/urdf', glob('urdf/*')),
         ('share/' + pacote + '/worlds', glob('worlds/*')),
         ('share/' + pacote + '/config', glob('config/*')),
+        ('share/' + pacote + '/modelo', glob('modelo/*.onnx')),
     ] + arvore('models'),
     install_requires=['setuptools'],
     zip_safe=True,
