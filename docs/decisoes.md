@@ -61,3 +61,32 @@ Produzido por raycast analítico sobre a geometria do mundo, não pelo `gpu_lida
 do Gazebo, que nesta VM devolve 360 de 360 feixes travados em `range_min`. O
 diagnóstico, com o teste controlado que o comprova, está no relatório do TP3,
 seção 6.1.
+
+## Percepcao: corte de horizonte, recorte e limiar
+
+O mastro do robo aparece no campo de visao e, no caminho Otsu escuro,
+funde-se com a moldura preta da placa. A caixa resultante vai do topo do
+quadro ate a ponta do mastro, e o preenchimento cai para 0,24-0,36 sempre
+que a FOTO da aranha e clara. Com o filtro em 0,40, isso zerava tres das
+cinco placas: joelho-vermelho, tarantula-azul e viuva-negra. As duas que
+funcionavam (espinhosa e jardim-amarela) tem foto escura, que preenche a
+caixa.
+
+Correcao: `achar_placas` passou a cortar o quadro em 0,40 da altura antes
+de segmentar, o que tira o chao do histograma do Otsu e a ponta do mastro
+da caixa. Medido nas tres placas que davam zero: 0/3 antes, 3/3 depois,
+sem alterar nenhum filtro. Plato entre 0,35 e 0,45; em 0,50 a ponta do
+mastro volta ao quadro e a deteccao zera de novo.
+
+Resultado final: deteccao 5/5 placas. Classificacao 4/5. Recorte escolhido
+por varredura (`--varrer-recorte`), pelo criterio da pior placa correta:
+
+    recorte  espinhosa  jardim  joelho  tarantula  viuva   pior correta
+    0,06     errada 59      75      81         50     86           0,50
+    0,18     errada 59      65      62         59     63           0,46
+    0,22     errada 67      62      72         60     57           0,57
+
+Escolhido `--recorte 0.22` com `--limiar 0.55`. A aranha-espinhosa e
+classificada errada nos tres recortes, sempre como aranha-de-jardim-amarela:
+sao duas orbitelas de padrao amarelo e escuro, e a confusao e do modelo,
+nao do parametro. Fica declarada como limitacao conhecida.

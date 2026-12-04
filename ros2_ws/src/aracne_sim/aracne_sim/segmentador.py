@@ -125,9 +125,24 @@ def _candidatos_borda(bgr, depurar=None):
 
 
 def achar_placas(bgr, area_min_pct=0.5, area_max_pct=70.0, depurar=None,
-                 preenchimento=0.40):
+                 preenchimento=0.40, horizonte=0.40):
     """Contornos das placas, por dois caminhos independentes."""
-    h, w = bgr.shape[:2]
+    h_total, w = bgr.shape[:2]
+    # O chao ocupa a metade de baixo do quadro e entra no histograma do
+    # Otsu. Com ele dentro, o limiar poe parede, chao e placa todos do
+    # lado claro, e o Caminho 1 devolve um contorno so', de 95% da tela,
+    # que o filtro de area descarta. Pior: a ponta do mastro do robo
+    # desce ate y~262 e fica colada na moldura preta da placa, entao a
+    # caixa da regiao escura vai do topo ate la e o preenchimento cai
+    # para 0.24-0.36 sempre que a FOTO da aranha e' clara. Foi isso que
+    # zerou joelho-vermelho, tarantula-azul e viuva-negra, e nao as
+    # escuras. Cortar em 0.40 da altura tira o chao e a ponta do mastro.
+    # Medido nas tres: 0/3 antes, 3/3 depois, sem mexer em filtro nenhum.
+    # Plato de 0.35 a 0.45; em 0.50 a ponta do mastro volta e zera de novo.
+    h = h_total
+    if 0.0 < horizonte < 1.0:
+        bgr = bgr[:int(h_total * horizonte), :]
+        h = bgr.shape[0]
     area_img = float(h * w)
     brutos = (_candidatos_otsu(bgr, depurar)
               + _candidatos_otsu_escuro(bgr, depurar)
@@ -182,7 +197,7 @@ def achar_placas(bgr, area_min_pct=0.5, area_max_pct=70.0, depurar=None,
 
     saida = []
     for _, c, caixa in final:
-        m = np.zeros((h, w), np.uint8)
+        m = np.zeros((h_total, w), np.uint8)
         cv2.drawContours(m, [c], -1, 255, cv2.FILLED)
         saida.append((m.astype(bool), caixa, c))
     return saida
@@ -592,14 +607,14 @@ def main():
     ap.add_argument('--modelo-yolo',
                     default=os.path.expanduser('~/yolov8n-seg.onnx'))
     ap.add_argument('--comparar', action='store_true')
-    ap.add_argument('--limiar', type=float, default=0.70)
+    ap.add_argument('--limiar', type=float, default=0.55)
     ap.add_argument('--saida', default='classe_alpha',
                     choices=['classe_alpha', 'instancia'])
     ap.add_argument('--saida-dir', default=os.path.expanduser('~'))
     ap.add_argument('--depurar', action='store_true')
     # 0.18 saiu de medir: media de confianca 0.566 contra 0.482 sem
     # recorte, e a viuva-negra foi de 0.65 para 0.91.
-    ap.add_argument('--recorte', type=float, default=0.18)
+    ap.add_argument('--recorte', type=float, default=0.22)
     ap.add_argument('--varrer-recorte', action='store_true')
     ap.add_argument('--area-min', type=float, default=0.5)
     ap.add_argument('--preenchimento', type=float, default=0.40)
