@@ -33,6 +33,7 @@
 """
 import argparse
 import glob
+import json
 import os
 import sys
 
@@ -55,6 +56,54 @@ DESVIO = np.array([0.229, 0.224, 0.225], np.float32)
 CORES = [(60, 60, 220), (220, 150, 40), (60, 180, 250),
          (90, 200, 90), (200, 90, 200)]
 SEM_CLASSE = (150, 150, 150)
+
+# ─────────────────────────────────────────── ficha taxonomica
+# O enunciado pede reino, filo, subfilo, classe e caracteristicas, nao
+# so' o nome. O indice e' o mesmo de CLASSES.
+COMUM = {
+    'reino': 'Animalia',
+    'filo': 'Arthropoda',
+    'subfilo': 'Chelicerata',
+    'classe': 'Arachnida',
+    'ordem': 'Araneae',
+}
+TAXONOMIA = [
+    {'familia': 'Theridiidae', 'genero': 'Latrodectus',
+     'especie': 'Latrodectus mactans',
+     'caracteristicas': 'Femea preta brilhante com marca vermelha em '
+                        'ampulheta no ventre. Veneno neurotoxico '
+                        '(latrotoxina). Teia irregular, em emaranhado.'},
+    {'familia': 'Theraphosidae', 'genero': 'Poecilotheria',
+     'especie': 'Poecilotheria metallica',
+     'caracteristicas': 'Caranguejeira arboricola de coloracao azul '
+                        'metalica. Endemica de uma area restrita da '
+                        'India e criticamente ameacada.'},
+    {'familia': 'Theraphosidae', 'genero': 'Brachypelma',
+     'especie': 'Brachypelma hamorii',
+     'caracteristicas': 'Caranguejeira terrestre do Mexico, com faixas '
+                        'alaranjadas nas articulacoes das patas. Possui '
+                        'pelos urticantes de defesa.'},
+    {'familia': 'Araneidae', 'genero': 'Gasteracantha',
+     'especie': 'Gasteracantha cancriformis',
+     'caracteristicas': 'Abdome rigido e largo com seis projecoes '
+                        'espinhosas. Constroi teia orbicular. Ocorre em '
+                        'regioes tropicais, inclusive no Brasil.'},
+    {'familia': 'Araneidae', 'genero': 'Argiope',
+     'especie': 'Argiope aurantia',
+     'caracteristicas': 'Orbitela grande com padrao preto e amarelo. '
+                        'Tece um estabilimento em zigue-zague no centro '
+                        'da teia.'},
+]
+
+
+def ficha(indice, confianca):
+    """Dicionario completo da especie, pronto para virar JSON."""
+    d = dict(COMUM)
+    d['nome_comum'] = CLASSES[indice][1]
+    d['nome_ingles'] = CLASSES[indice][0]
+    d.update(TAXONOMIA[indice])
+    d['confianca'] = round(float(confianca), 3)
+    return d
 
 
 # ─────────────────────────────────────────────────── o detector
@@ -125,9 +174,24 @@ def _candidatos_borda(bgr, depurar=None):
 
 
 def achar_placas(bgr, area_min_pct=0.5, area_max_pct=70.0, depurar=None,
-                 preenchimento=0.40):
+                 preenchimento=0.40, horizonte=0.40):
     """Contornos das placas, por dois caminhos independentes."""
-    h, w = bgr.shape[:2]
+    h_total, w = bgr.shape[:2]
+    # O chao ocupa a metade de baixo do quadro e entra no histograma do
+    # Otsu. Com ele dentro, o limiar poe parede, chao e placa todos do
+    # lado claro, e o Caminho 1 devolve um contorno so', de 95% da tela,
+    # que o filtro de area descarta. Pior: a ponta do mastro do robo
+    # desce ate y~262 e fica colada na moldura preta da placa, entao a
+    # caixa da regiao escura vai do topo ate la e o preenchimento cai
+    # para 0.24-0.36 sempre que a FOTO da aranha e' clara. Foi isso que
+    # zerou joelho-vermelho, tarantula-azul e viuva-negra, e nao as
+    # escuras. Cortar em 0.40 da altura tira o chao e a ponta do mastro.
+    # Medido nas tres: 0/3 antes, 3/3 depois, sem mexer em filtro nenhum.
+    # Plato de 0.35 a 0.45; em 0.50 a ponta do mastro volta e zera de novo.
+    h = h_total
+    if 0.0 < horizonte < 1.0:
+        bgr = bgr[:int(h_total * horizonte), :]
+        h = bgr.shape[0]
     area_img = float(h * w)
     brutos = (_candidatos_otsu(bgr, depurar)
               + _candidatos_otsu_escuro(bgr, depurar)
@@ -182,7 +246,7 @@ def achar_placas(bgr, area_min_pct=0.5, area_max_pct=70.0, depurar=None,
 
     saida = []
     for _, c, caixa in final:
-        m = np.zeros((h, w), np.uint8)
+        m = np.zeros((h_total, w), np.uint8)
         cv2.drawContours(m, [c], -1, 255, cv2.FILLED)
         saida.append((m.astype(bool), caixa, c))
     return saida
@@ -470,7 +534,8 @@ def rodar_offline(args):
                 _, ac = processar(bgr, clf, args.limiar, args.saida, None,
                                   args.recorte,
                                   {'area_min_pct': args.area_min,
-                                   'preenchimento': args.preenchimento}, yy)
+                                   'preenchimento': args.preenchimento,
+                                   'horizonte': args.horizonte}, yy)
                 melhor = max((c for *_, c in ac), default=0.0)
                 tot[nome][0] += len(ac)
                 tot[nome][1] += 1 if melhor >= args.limiar else 0
@@ -491,7 +556,9 @@ def rodar_offline(args):
             print(f'{os.path.basename(f):34s}  nao consegui abrir')
             continue
         dep = {} if args.depurar else None
-        det = {'area_min_pct': args.area_min, 'preenchimento': args.preenchimento}
+        det = {'area_min_pct': args.area_min,
+               'preenchimento': args.preenchimento,
+               'horizonte': args.horizonte}
         if args.varrer_recorte:
             linha = []
             for r in (0.0, 0.06, 0.10, 0.14, 0.18, 0.22):
@@ -522,7 +589,7 @@ def rodar_ros(args, resto):
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
     from sensor_msgs.msg import Image
-    from std_msgs.msg import Int32
+    from std_msgs.msg import Int32, String
 
     class No(Node):
         def __init__(self):
@@ -538,12 +605,29 @@ def rodar_ros(args, resto):
                 f'classificador: {self.clf.motor or "AUSENTE"}')
             self.pub = self.create_publisher(Image, '/vision/segmented', 5)
             self.pub_n = self.create_publisher(Int32, '/vision/instancias', 5)
+            # A ficha sai DAQUI, e nao do vigia, porque aqui a
+            # classificacao e' feita sobre o RECORTE da placa. O vigia
+            # classifica o quadro inteiro: com parede e chao dentro do
+            # enquadramento a confianca nunca alcanca o limiar, a
+            # votacao nunca confirma e nenhuma ficha e' publicada. Foi
+            # isso que deu zero ficha no percurso completo.
+            self.pub_ficha = self.create_publisher(String, '/aracne/ficha', 10)
+            self.recentes = []
+            self.confirmada = ''
             self.create_subscription(Image, args.topico, self._quadro,
                                      qos_profile_sensor_data)
             self.n = 0
 
         def _quadro(self, m):
             if m.encoding not in ('rgb8', 'bgr8'):
+                return
+            # Processar os 10 quadros/s da camera custa contorno + ONNX a
+            # cada 100 ms e rouba CPU do Gazebo numa VM de poucos
+            # nucleos, derrubando o FPS da propria simulacao. A 0,22 m/s
+            # o robo anda 2 cm entre quadros: reconhecer 1 de cada 3 nao
+            # perde placa e devolve dois tercos da CPU.
+            self.pulo = getattr(self, 'pulo', 0) + 1
+            if self.pulo % max(1, args.cada_n):
                 return
             a = np.frombuffer(m.data, np.uint8)
             img = a.reshape(m.height, m.step)[:, :m.width * 3]
@@ -553,7 +637,8 @@ def rodar_ros(args, resto):
             out, achados = processar(bgr, self.clf, args.limiar, args.saida,
                                      None, args.recorte,
                                      {'area_min_pct': args.area_min,
-                                      'preenchimento': args.preenchimento},
+                                      'preenchimento': args.preenchimento,
+                                      'horizonte': args.horizonte},
                                      self.yolo)
             rgb = cv2.cvtColor(out, cv2.COLOR_BGR2RGB)
             s = Image()
@@ -565,6 +650,27 @@ def rodar_ros(args, resto):
             s.data = np.ascontiguousarray(rgb).tobytes()
             self.pub.publish(s)
             self.pub_n.publish(Int32(data=len(achados)))
+
+            # Votacao temporal: a mesma especie em 3 dos ultimos 5
+            # quadros antes de anunciar. Um quadro isolado acima do
+            # limiar, tirado no meio de um giro, nao e' avistamento.
+            conf, idx = max(((c, i) for *_, i, c in achados),
+                            default=(0.0, -1))
+            self.recentes.append(idx if conf >= args.limiar else -1)
+            del self.recentes[:-5]
+            atual, achou = '', -1
+            for cand in set(self.recentes):
+                if cand >= 0 and self.recentes.count(cand) >= 3:
+                    atual, achou = CLASSES[cand][1], cand
+                    break
+            if atual and atual != self.confirmada:
+                self.confirmada = atual
+                self.pub_ficha.publish(String(
+                    data=json.dumps(ficha(achou, conf), ensure_ascii=False)))
+                self.get_logger().info(f'AVISTAMENTO: {atual} ({conf:.0%})')
+            elif not atual:
+                self.confirmada = ''
+
             self.n += 1
             if self.n % 50 == 1:
                 self.get_logger().info(f'{len(achados)} instancia(s) no quadro')
@@ -592,17 +698,22 @@ def main():
     ap.add_argument('--modelo-yolo',
                     default=os.path.expanduser('~/yolov8n-seg.onnx'))
     ap.add_argument('--comparar', action='store_true')
-    ap.add_argument('--limiar', type=float, default=0.70)
+    ap.add_argument('--limiar', type=float, default=0.55)
     ap.add_argument('--saida', default='classe_alpha',
                     choices=['classe_alpha', 'instancia'])
     ap.add_argument('--saida-dir', default=os.path.expanduser('~'))
     ap.add_argument('--depurar', action='store_true')
     # 0.18 saiu de medir: media de confianca 0.566 contra 0.482 sem
     # recorte, e a viuva-negra foi de 0.65 para 0.91.
-    ap.add_argument('--recorte', type=float, default=0.18)
+    ap.add_argument('--recorte', type=float, default=0.22)
     ap.add_argument('--varrer-recorte', action='store_true')
     ap.add_argument('--area-min', type=float, default=0.5)
     ap.add_argument('--preenchimento', type=float, default=0.40)
+    ap.add_argument('--horizonte', type=float, default=0.40,
+                    help='corta o quadro nesta fracao da altura '
+                         'antes de segmentar; 0 ou 1 desliga')
+    ap.add_argument('--cada-n', type=int, default=3,
+                    help='no modo --ros, processa 1 de cada N quadros')
     args, resto = ap.parse_known_args()
     if args.ros:
         rodar_ros(args, resto)

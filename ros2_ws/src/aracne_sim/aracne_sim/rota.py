@@ -64,6 +64,8 @@ A ARMADILHA DO `spin_until_future_complete`:
 """
 import math
 
+import time
+
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped
@@ -120,6 +122,13 @@ class Rota(Node):
         # pacote instalado, nao para a pasta de fontes.
         self.declare_parameter('arvore', '')
         self.declare_parameter('espera_servidor_s', 30.0)
+        # Chegar ao waypoint nao e' o mesmo que OBSERVAR a placa. O
+        # reconhecimento exige a mesma especie em 3 dos ultimos 5
+        # quadros processados; a 10 Hz de camera processando 1 de cada
+        # 3, sao ~1,5 s de vista estavel. Sem pausa, o proximo goal sai
+        # no mesmo instante da chegada, o robo ja comeca a girar e a
+        # votacao nunca fecha.
+        self.declare_parameter('pausa_s', 4.0)
 
         bruta = list(self.get_parameter('rota').value)
         if len(bruta) % 3 != 0 or not bruta:
@@ -214,10 +223,18 @@ class Rota(Node):
             volta += 1
             for i, ponto in enumerate(self.pontos, start=1):
                 etiqueta = f'[volta {volta} ponto {i}/{len(self.pontos)}]'
-                if not self.ir_para(ponto, etiqueta):
+                chegou = self.ir_para(ponto, etiqueta)
+                if not chegou:
                     self.get_logger().warn(
                         f'{etiqueta} nao foi cumprido -- seguindo para o proximo. '
                         'Rota de patrulha que para no primeiro tropeco nao patrulha.')
+                pausa = float(self.get_parameter('pausa_s').value)
+                if chegou and pausa > 0.0:
+                    self.get_logger().info(
+                        f'{etiqueta}: observando a placa por {pausa:.0f} s')
+                    fim = time.time() + pausa
+                    while time.time() < fim and rclpy.ok():
+                        rclpy.spin_once(self, timeout_sec=0.1)
             self.get_logger().info(f'volta {volta} concluida.')
 
 

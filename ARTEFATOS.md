@@ -7,12 +7,14 @@ Links de vídeos e artefatos grandes que não vão para o git.
 
 | TP | Link | Visibilidade | Testado em aba anônima |
 |---|---|---|---|
+| TP1 | não gravado | — | — |
+| TP2 | | | |
 | TP1 | [COLE O LINK DO YOUTUBE] | não listado | [ ] |
 | TP2 | https://www.youtube.com/watch?v=Ysj4WVNpgzs | público | [x] |
 | TP3 | | | |
 | TP4 | | | |
 | TP5 | | | |
-| Final | | | |
+| Final | https://youtu.be/Sek9HWBnCZQ | não listado | [ ] |
 
 ## Datasets
 

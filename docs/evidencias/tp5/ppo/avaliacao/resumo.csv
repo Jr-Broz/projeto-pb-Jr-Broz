@@ -1,0 +1,4 @@
+politica,episodios,concluiu_media,concluiu_desvio,colidiu_media,colidiu_desvio,vel_media_media,vel_media_desvio,passos_media,passos_desvio,recompensa_media,recompensa_desvio,frac_faixa_direita_media,trocas_faixa_media,acoes
+ppo,10,1.0,0.0,0.0,0.0,83.0631,5.2415,30.0,0.0,24.3245,1.2507,0.9234,1.4,LANE_LEFT=19 IDLE=0 LANE_RIGHT=141 FASTER=82 SLOWER=58
+aleatoria,10,0.1,0.3162,0.9,0.3162,83.4357,9.1422,13.5,8.8223,9.7527,6.4191,0.2115,3.6,LANE_LEFT=29 IDLE=31 LANE_RIGHT=24 FASTER=22 SLOWER=29
+idle,10,0.1,0.3162,0.9,0.3162,87.4014,1.7587,17.3,6.945,13.8167,6.2829,0.3,0.0,LANE_LEFT=0 IDLE=173 LANE_RIGHT=0 FASTER=0 SLOWER=0

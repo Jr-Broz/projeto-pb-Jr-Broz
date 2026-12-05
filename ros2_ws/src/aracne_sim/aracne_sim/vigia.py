@@ -45,6 +45,8 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
+import json
+
 from std_msgs.msg import String
 
 # Mesmas constantes do testar.py do TP2. A ORDEM importa: e a ordem
@@ -56,6 +58,43 @@ CLASSES = [
     ('Spiny-backed Orb-weaver', 'Aranha-espinhosa'),
     ('Yellow Garden Spider', 'Aranha-de-jardim-amarela'),
 ]
+# Taxonomia das 5 classes do dataset. A chave e o nome em portugues que
+# CLASSES ja usa, para nao duplicar a fonte da verdade da ordem dos rotulos.
+#
+# DUAS RESSALVAS, registradas tambem em docs/decisoes.md:
+#   "Blue Tarantula" e ambiguo: o nome comum vale para Poecilotheria
+#   metallica e para Chromatopelma cyaneopubescens. Adotei a primeira.
+#   "Red Knee Tarantula" era classificada como Brachypelma smithi ate uma
+#   revisao recente; o nome aceito hoje e B. hamorii.
+TAXONOMIA = {
+    'Viuva-negra': dict(
+        cientifico='Latrodectus mactans', genero='Latrodectus',
+        familia='Theridiidae'),
+    'Tarantula-azul': dict(
+        cientifico='Poecilotheria metallica', genero='Poecilotheria',
+        familia='Theraphosidae'),
+    'Caranguejeira-joelho-vermelho': dict(
+        cientifico='Brachypelma hamorii', genero='Brachypelma',
+        familia='Theraphosidae'),
+    'Aranha-espinhosa': dict(
+        cientifico='Gasteracantha cancriformis', genero='Gasteracantha',
+        familia='Araneidae'),
+    'Aranha-de-jardim-amarela': dict(
+        cientifico='Argiope aurantia', genero='Argiope',
+        familia='Araneidae'),
+}
+# Comuns as cinco: toda aranha e Araneae / Arachnida / Arthropoda.
+COMUM = dict(ordem='Araneae', classe='Arachnida', filo='Arthropoda')
+
+
+def ficha(nome, conf):
+    """A ficha completa da especie confirmada, como dicionario."""
+    d = dict(especie=nome, confianca=round(float(conf), 4))
+    d.update(TAXONOMIA.get(nome, {}))
+    d.update(COMUM)
+    return d
+
+
 MEDIA = np.array([0.485, 0.456, 0.406], np.float32)
 DESVIO = np.array([0.229, 0.224, 0.225], np.float32)
 
@@ -138,6 +177,9 @@ class Vigia(Node):
         self.pub_img = self.create_publisher(Image, 'aracne/imagem_anotada', 5)
         self.pub_esp = self.create_publisher(String, 'aracne/especie', 10)
         self.pub_avi = self.create_publisher(String, 'aracne/avistamento', 10)
+        # A ficha taxonomica da especie confirmada, em JSON. Topico novo:
+        # /aracne/especie e /aracne/avistamento seguem como estavam.
+        self.pub_ficha = self.create_publisher(String, 'aracne/ficha', 10)
         self.create_subscription(Image, self.get_parameter('topico').value,
                                  self._quadro, qos_profile_sensor_data)
 
@@ -335,6 +377,8 @@ class Vigia(Node):
         if confirmada and confirmada != self.confirmada:
             self.confirmada = confirmada
             self.pub_avi.publish(String(data=confirmada))
+            f = ficha(confirmada, conf)
+            self.pub_ficha.publish(String(data=json.dumps(f, ensure_ascii=False)))
             self.get_logger().info(f'AVISTAMENTO: {confirmada} ({conf:.0%})')
         elif not confirmada:
             self.confirmada = ''

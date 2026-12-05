@@ -1,0 +1,4 @@
+Evidencias do TP5 produzidas no Fedora nativo.
+Fora daqui por tamanho (links no ARTEFATOS.md): os 1000 PNG de dataset/
+e os checkpoints de ppo-treino/checkpoints/. O acoes.csv e o monitor.csv
+estao aqui, com um registro por quadro e por episodio.

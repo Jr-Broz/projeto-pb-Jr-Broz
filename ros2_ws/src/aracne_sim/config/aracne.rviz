@@ -124,7 +124,7 @@ Visualization Manager:
     Min Value: 0
     Normalize Range: true
     Topic:
-      Value: /aracne/imagem_anotada
+      Value: /vision/segmented
       Depth: 5
       Durability Policy: Volatile
       History Policy: Keep Last

@@ -1,0 +1,27 @@
+  ep  0 semente 100: out_of_road  passos  132  rota 0.257  vel  33.9 km/h  erro lat medio 0.20 m  (0.1 s)
+  ep  1 semente 101: out_of_road  passos  131  rota 0.251  vel  34.1 km/h  erro lat medio 0.19 m  (0.1 s)
+  ep  2 semente 102: out_of_road  passos  137  rota 0.281  vel  34.1 km/h  erro lat medio 0.14 m  (0.1 s)
+  ep  3 semente 103: out_of_road  passos  151  rota 0.220  vel  34.5 km/h  erro lat medio 0.17 m  (0.1 s)
+  ep  4 semente 104: out_of_road  passos  121  rota 0.227  vel  33.6 km/h  erro lat medio 0.15 m  (0.1 s)
+  ep  5 semente 105: out_of_road  passos  127  rota 0.341  vel  33.7 km/h  erro lat medio 0.13 m  (0.1 s)
+  ep  6 semente 106: out_of_road  passos  150  rota 0.291  vel  34.6 km/h  erro lat medio 0.16 m  (0.1 s)
+  ep  7 semente 107: out_of_road  passos  116  rota 0.271  vel  33.3 km/h  erro lat medio 0.20 m  (0.1 s)
+  ep  8 semente 108: out_of_road  passos  117  rota 0.316  vel  33.6 km/h  erro lat medio 0.12 m  (0.1 s)
+  ep  9 semente 109: out_of_road  passos  135  rota 0.278  vel  33.8 km/h  erro lat medio 0.16 m  (0.1 s)
+
+**constante direcao=0, alvo 40 km/h, trafego 0** -- 10 episodios, sementes 100 a 109
+
+| medida | valor |
+|---|---|
+| concluiu | 0 de 10 |
+| colidiu | 0 de 10 |
+| saiu_da_pista | 10 de 10 |
+| vel_media | 33.9 +- 0.4 |
+| passos | 132 +- 12 |
+| recompensa | 122.3 +- 13.6 |
+| fracao_rota | 0.273 +- 0.037 |
+| erro_lat_medio_m | 0.162 +- 0.029 |
+| erro_lat_max_m | 3.559 +- 0.172 |
+| var_direcao | 0.000 +- 0.000 |
+
+media +- desvio-padrao amostral (n-1) sobre os episodios

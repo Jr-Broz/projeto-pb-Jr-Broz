@@ -126,9 +126,29 @@ def generate_launch_description():
     # que faz raycast sobre a geometria do proprio mundo. Ate hoje ele era
     # subido a mao num terminal separado -- e sem ele o AMCL nunca atualiza,
     # nao existe map->base_footprint, e o Nav2 recusa todo goal em 5 ms.
+    # origem_x/origem_y: o /odom nasce em (0,0) no ponto do spawn, que
+    # e' (-3.0, 0.0). Sem o deslocamento, o scan e' calculado 3 m a leste
+    # do robo. Tem de casar com o -x/-y do spawn la' em cima.
     laser_node = Node(
         package=PKG, executable='laser_virtual', name='laser_virtual',
-        output='screen', parameters=[{'use_sim_time': True}])
+        output='screen', parameters=[{'use_sim_time': True,
+                                      'origem_x': -3.0,
+                                      'origem_y': 0.0,
+                                      'origem_yaw': 0.0}])
+
+    # Deteccao + classificacao POR PLACA, publicando /vision/segmented,
+    # /vision/instancias e /aracne/ficha. E' este no que recorta a placa
+    # antes de classificar. O vigia classifica o quadro inteiro e fica
+    # como comparacao para o relatorio, nao como o reconhecimento.
+    segmentador_node = Node(
+        package=PKG, executable='segmentador', name='segmentador',
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('segmentador')),
+        arguments=['--ros',
+                   '--topico', '/camera/image_raw',
+                   '--limiar', LaunchConfiguration('limiar'),
+                   '--horizonte', LaunchConfiguration('horizonte')],
+        parameters=[{'use_sim_time': True}])
 
     rviz_node = Node(
         package='rviz2', executable='rviz2', name='rviz2', output='screen',
@@ -143,13 +163,21 @@ def generate_launch_description():
                               description='abrir o RViz2'),
         DeclareLaunchArgument('passeio', default_value='true',
                               description='o robo anda sozinho'),
-        DeclareLaunchArgument('vigia', default_value='true',
-                              description='reconhecer as aranhas na camera'),
+        DeclareLaunchArgument('vigia', default_value='false',
+                              description='classificador de quadro inteiro '
+                                          '(comparacao, nao o reconhecimento)'),
+        DeclareLaunchArgument('segmentador', default_value='true',
+                              description='deteccao + classificacao por placa'),
+        DeclareLaunchArgument('limiar', default_value='0.55',
+                              description='confianca minima para anunciar'),
+        DeclareLaunchArgument('horizonte', default_value='0.40',
+                              description='fracao da altura mantida antes '
+                                          'de segmentar'),
         DeclareLaunchArgument('modelo', default_value='',
                               description='caminho do .onnx (vazio = procura)'),
-        DeclareLaunchArgument('motor', default_value='ogre2',
+        DeclareLaunchArgument('motor', default_value='ogre',
                               description='motor de render: ogre2 ou ogre'),
         recursos, gz_com_janela, gz_sem_janela,
         rsp, spawn, bridge, imagem, laser_node, passeio_node,
-        vigia_node, rviz_node,
+        vigia_node, segmentador_node, rviz_node,
     ])

@@ -1,0 +1,10 @@
+classificador: onnxruntime (224x224)
+arquivo                            inst  classes encontradas
+------------------------------------------------------------------------------
+vista_aranha_espinhosa.png            1  Aranha-de-jardim-amarela 67%
+vista_jardim_amarela.png              1  Aranha-de-jardim-amarela 62%
+vista_joelho_vermelho.png             2  Caranguejeira-joelho-vermelho 72%, Caranguejeira-joelho-vermelho 66%
+vista_tarantula_azul.png              1  Tarantula-azul 60%
+vista_viuva_negra.png                 1  Viuva-negra 57%
+
+imagens segmentadas em /home/joao/projeto-pb/at/saidas/0205-final/seg-*.png

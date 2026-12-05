@@ -1,0 +1,56 @@
+[INFO] [1796348940.704549593] [tres_poses]: esperando o move_group (ate 20 s)...
+[INFO] [1796348940.705392003] [tres_poses]: achei o move_group.
+[INFO] [1796348940.709085775] [tres_poses]: === SEM a caixa (modo executar) ===
+[INFO] [1796348940.709757724] [tres_poses]: [1/5] ready: estado nomeado do SRDF, por juntas (sem IK)
+[INFO] [1796348941.035529626] [tres_poses]:       -> SUCCESS (1)  planejamento 0.003 s (MoveIt) / 0.02 s (relogio)  4 pontos  0.03 rad  execucao: SUCCESS (1)
+[INFO] [1796348941.036480877] [tres_poses]: [2/5] A: panda_link8 em (0.45, 0.30, 0.35) m, garra para baixo
+[INFO] [1796348943.314847489] [tres_poses]:       -> SUCCESS (1)  planejamento 0.022 s (MoveIt) / 0.04 s (relogio)  23 pontos  2.32 rad  execucao: SUCCESS (1)
+[INFO] [1796348943.318033281] [tres_poses]: [3/5] B: panda_link8 em (0.45, -0.30, 0.35) m, garra para baixo
+[INFO] [1796348946.243251106] [tres_poses]:       -> SUCCESS (1)  planejamento 0.021 s (MoveIt) / 0.06 s (relogio)  29 pontos  3.14 rad  execucao: SUCCESS (1)
+[INFO] [1796348946.243904787] [tres_poses]: [4/5] C: panda_link8 em (0.45, 0.00, 0.60) m, garra para baixo
+[INFO] [1796348948.663889254] [tres_poses]:       -> SUCCESS (1)  planejamento 0.043 s (MoveIt) / 0.08 s (relogio)  24 pontos  2.36 rad  execucao: SUCCESS (1)
+[INFO] [1796348948.665432049] [tres_poses]: [5/5] D: panda_link8 em (0.45, 0.00, 0.30) m, garra para baixo
+[INFO] [1796348951.296785273] [tres_poses]:       -> SUCCESS (1)  planejamento 0.033 s (MoveIt) / 0.07 s (relogio)  26 pontos  2.88 rad  execucao: SUCCESS (1)
+[INFO] [1796348951.298711595] [tres_poses]: SEM a caixa
+[INFO] [1796348951.299306522] [tres_poses]: alvo       planejamento                    t MoveIt   t relog  pontos    juntas  execucao
+[INFO] [1796348951.299842937] [tres_poses]: ready      SUCCESS (1)                       0.003s     0.02s       4     0.03r  SUCCESS
+[INFO] [1796348951.300745460] [tres_poses]: A          SUCCESS (1)                       0.022s     0.04s      23     2.32r  SUCCESS
+[INFO] [1796348951.301354798] [tres_poses]: B          SUCCESS (1)                       0.021s     0.06s      29     3.14r  SUCCESS
+[INFO] [1796348951.302027416] [tres_poses]: C          SUCCESS (1)                       0.043s     0.08s      24     2.36r  SUCCESS
+[INFO] [1796348951.302591887] [tres_poses]: D          SUCCESS (1)                       0.033s     0.07s      26     2.88r  SUCCESS
+[INFO] [1796348951.303233196] [tres_poses]: (servico, fora da tabela) voltando ao ready antes de por a caixa (a ultima pose pode estar dentro dela)...
+[INFO] [1796348953.134481500] [tres_poses]: (servico) o braco esta no ready: 19 pontos, 1.47 rad
+[INFO] [1796348953.138382244] [tres_poses]: === COM a caixa (modo executar) ===
+[INFO] [1796348953.139255008] [tres_poses]: [1/5] ready: estado nomeado do SRDF, por juntas (sem IK)
+[INFO] [1796348953.484625097] [tres_poses]:       -> SUCCESS (1)  planejamento 0.029 s (MoveIt) / 0.05 s (relogio)  3 pontos  0.02 rad  execucao: SUCCESS (1)
+[INFO] [1796348953.487680762] [tres_poses]: [2/5] A: panda_link8 em (0.45, 0.30, 0.35) m, garra para baixo
+[INFO] [1796348956.796354910] [tres_poses]:       -> SUCCESS (1)  planejamento 0.026 s (MoveIt) / 0.06 s (relogio)  33 pontos  3.02 rad  execucao: SUCCESS (1)
+[INFO] [1796348956.797026958] [tres_poses]: [3/5] B: panda_link8 em (0.45, -0.30, 0.35) m, garra para baixo
+[INFO] [1796348960.479381354] [tres_poses]:       -> SUCCESS (1)  planejamento 0.056 s (MoveIt) / 0.08 s (relogio)  37 pontos  3.76 rad  execucao: SUCCESS (1)
+[INFO] [1796348960.480279169] [tres_poses]: [4/5] C: panda_link8 em (0.45, 0.00, 0.60) m, garra para baixo
+[INFO] [1796348962.878884062] [tres_poses]:       -> SUCCESS (1)  planejamento 0.028 s (MoveIt) / 0.05 s (relogio)  24 pontos  1.97 rad  execucao: SUCCESS (1)
+[INFO] [1796348962.879948347] [tres_poses]: [5/5] D: panda_link8 em (0.45, 0.00, 0.30) m, garra para baixo
+[INFO] [1796348967.963551418] [tres_poses]:       -> GOAL_STATE_INVALID (-27)  depois de 5.08 s
+[INFO] [1796348967.964431310] [tres_poses]:       olhe: nenhum estado do braco satisfaz a pose sem colidir: pose DENTRO de um objeto, ou fora do alcance (~0,85 m do panda_link0)
+[INFO] [1796348967.965305088] [tres_poses]: COM a caixa
+[INFO] [1796348967.966109932] [tres_poses]: alvo       planejamento                    t MoveIt   t relog  pontos    juntas  execucao
+[INFO] [1796348967.966896114] [tres_poses]: ready      SUCCESS (1)                       0.029s     0.05s       3     0.02r  SUCCESS
+[INFO] [1796348967.967658187] [tres_poses]: A          SUCCESS (1)                       0.026s     0.06s      33     3.02r  SUCCESS
+[INFO] [1796348967.968425752] [tres_poses]: B          SUCCESS (1)                       0.056s     0.08s      37     3.76r  SUCCESS
+[INFO] [1796348967.969742400] [tres_poses]: C          SUCCESS (1)                       0.028s     0.05s      24     1.97r  SUCCESS
+[INFO] [1796348967.970646504] [tres_poses]: D          GOAL_STATE_INVALID (-27)               -     5.08s       -         -  -
+[INFO] [1796348967.971577477] [tres_poses]: (servico, fora da tabela) voltando ao ready para o proximo comando partir dele...
+[INFO] [1796348970.113990161] [tres_poses]: (servico) o braco esta no ready: 21 pontos, 2.12 rad
+[INFO] [1796348970.114752288] [tres_poses]: === as mesmas poses, lado a lado ===
+[INFO] [1796348970.115464798] [tres_poses]: alvo       | SEM a caixa                      juntas | COM a caixa                      juntas
+[INFO] [1796348970.116102544] [tres_poses]: ready      | SUCCESS (1)                       0.03r | SUCCESS (1)                       0.02r
+[INFO] [1796348970.116817633] [tres_poses]: A          | SUCCESS (1)                       2.32r | SUCCESS (1)                       3.02r
+[INFO] [1796348970.117447962] [tres_poses]: B          | SUCCESS (1)                       3.14r | SUCCESS (1)                       3.76r
+[INFO] [1796348970.118054808] [tres_poses]: C          | SUCCESS (1)                       2.36r | SUCCESS (1)                       1.97r
+[INFO] [1796348970.118657500] [tres_poses]: D          | SUCCESS (1)                       2.88r | GOAL_STATE_INVALID (-27)              -
+[INFO] [1796348970.119332849] [tres_poses]: contei: 9 de 10 alvos com SUCCESS no planejamento
+[INFO] [1796348970.119968210] [tres_poses]:        9 de 9 com SUCCESS na execucao
+[INFO] [1796348970.120915253] [tres_poses]: isto e o que o move_group RESPONDEU, nao uma conferencia do TP5:
+[INFO] [1796348970.121531522] [tres_poses]:   a evidencia do G5.1 e o print ou o video do RViz2 com as poses e a
+[INFO] [1796348970.122571981] [tres_poses]:   caixa, e a explicacao do que mudou no relatorio. Este no nao ve o RViz2.
+[INFO] [1796348970.126107423] [tres_poses]: a caixa FICOU na cena. Para tirar: ros2 run aula18_moveit cena --ros-args -p acao:=remover

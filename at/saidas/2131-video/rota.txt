@@ -1,0 +1,54 @@
+[INFO] [1796430716.613903660] [rota]: esperando o servidor navigate_to_pose...
+[INFO] [1796430718.879442384] [rota]: servidor no ar.
+[INFO] [1796430718.881190166] [rota]: [volta 1 ponto 1/5]: indo para (-3.10, 2.50, 3.14)
+[INFO] [1796430718.929202939] [rota]:   faltam 0.0 m  (recuperacoes: 0)
+[INFO] [1796430718.967437288] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430720.848665436] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430728.254886614] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796430735.274549627] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430735.317493191] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430735.378264223] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430741.874522894] [rota]: [volta 1 ponto 1/5]: chegou.
+[INFO] [1796430741.875192800] [rota]: [volta 1 ponto 1/5]: observando a placa por 4 s
+[INFO] [1796430745.947562934] [rota]: [volta 1 ponto 2/5]: indo para (-3.10, -2.50, 3.14)
+[INFO] [1796430745.956810370] [rota]:   faltam 0.3 m  (recuperacoes: 0)
+[INFO] [1796430745.974089510] [rota]:   faltam 4.8 m  (recuperacoes: 0)
+[INFO] [1796430750.592214966] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430758.141866513] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796430765.229156423] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430772.206371699] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796430778.743695942] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430787.783651545] [rota]: [volta 1 ponto 2/5]: chegou.
+[INFO] [1796430787.786120310] [rota]: [volta 1 ponto 2/5]: observando a placa por 4 s
+[INFO] [1796430791.849849193] [rota]: [volta 1 ponto 3/5]: indo para (3.10, 2.50, -0.00)
+[INFO] [1796430791.858734037] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796430791.880268785] [rota]:   faltam 7.9 m  (recuperacoes: 0)
+[INFO] [1796430798.170230868] [rota]:   faltam 7.5 m  (recuperacoes: 0)
+[INFO] [1796430804.727104478] [rota]:   faltam 6.5 m  (recuperacoes: 0)
+[INFO] [1796430810.693613782] [rota]:   faltam 5.5 m  (recuperacoes: 0)
+[INFO] [1796430816.805329145] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430822.882777122] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796430830.073905935] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430837.218793423] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796430844.314284011] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430848.577399129] [rota]: [volta 1 ponto 3/5]: chegou.
+[INFO] [1796430848.579479887] [rota]: [volta 1 ponto 3/5]: observando a placa por 4 s
+[INFO] [1796430852.660951565] [rota]: [volta 1 ponto 4/5]: indo para (3.10, -2.50, -0.00)
+[INFO] [1796430852.667924236] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796430852.698095785] [rota]:   faltam 4.9 m  (recuperacoes: 0)
+[INFO] [1796430857.531377103] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430864.818540706] [rota]:   faltam 3.5 m  (recuperacoes: 1)
+[INFO] [1796430871.732618489] [rota]:   faltam 2.5 m  (recuperacoes: 1)
+[INFO] [1796430878.399035907] [rota]:   faltam 1.5 m  (recuperacoes: 1)
+[INFO] [1796430884.979839582] [rota]:   faltam 0.5 m  (recuperacoes: 1)
+[INFO] [1796430890.350785016] [rota]: [volta 1 ponto 4/5]: chegou.
+[INFO] [1796430890.351422062] [rota]: [volta 1 ponto 4/5]: observando a placa por 4 s
+[INFO] [1796430894.420959316] [rota]: [volta 1 ponto 5/5]: indo para (-0.00, 2.10, 1.57)
+[INFO] [1796430894.433929549] [rota]:   faltam 0.3 m  (recuperacoes: 0)
+[INFO] [1796430894.453570040] [rota]:   faltam 5.6 m  (recuperacoes: 0)
+[INFO] [1796430897.520603192] [rota]:   faltam 5.5 m  (recuperacoes: 0)
+[INFO] [1796430897.544424491] [rota]:   faltam 5.5 m  (recuperacoes: 0)
+[INFO] [1796430897.629541662] [rota]:   faltam 5.5 m  (recuperacoes: 0)
+[INFO] [1796430904.572152505] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430910.580515608] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796430917.393277621] [rota]:   faltam 2.5 m  (recuperacoes: 0)

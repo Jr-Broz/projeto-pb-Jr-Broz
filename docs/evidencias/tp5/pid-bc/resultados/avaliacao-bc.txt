@@ -1,0 +1,31 @@
+  ep  0 semente 100: out_of_road  passos   39  rota 0.051  vel  20.1 km/h  erro lat medio 0.66 m  (1.1 s)
+  ep  1 semente 101: out_of_road  passos   39  rota 0.051  vel  20.9 km/h  erro lat medio 0.66 m  (1.0 s)
+    ep 2 passo 100 (34.8 passos/s)
+  ep  2 semente 102: out_of_road  passos  140  rota 0.285  vel  34.0 km/h  erro lat medio 1.15 m  (4.0 s)
+  ep  3 semente 103: out_of_road  passos   51  rota 0.054  vel  23.4 km/h  erro lat medio 1.67 m  (1.4 s)
+  ep  4 semente 104: out_of_road  passos   46  rota 0.067  vel  23.4 km/h  erro lat medio 0.77 m  (1.2 s)
+    ep 5 passo 100 (36.0 passos/s)
+  ep  5 semente 105: out_of_road  passos  127  rota 0.339  vel  33.5 km/h  erro lat medio 0.60 m  (3.6 s)
+    ep 6 passo 100 (36.2 passos/s)
+  ep  6 semente 106: out_of_road  passos  182  rota 0.371  vel  35.3 km/h  erro lat medio 1.86 m  (5.2 s)
+  ep  7 semente 107: out_of_road  passos   37  rota 0.058  vel  19.7 km/h  erro lat medio 0.53 m  (1.0 s)
+  ep  8 semente 108: out_of_road  passos   56  rota 0.129  vel  26.7 km/h  erro lat medio 1.04 m  (1.6 s)
+  ep  9 semente 109: out_of_road  passos   47  rota 0.069  vel  22.1 km/h  erro lat medio 1.48 m  (1.4 s)
+
+**bc, alvo 40 km/h, trafego 0** -- 10 episodios, sementes 100 a 109
+
+| medida | valor |
+|---|---|
+| concluiu | 0 de 10 |
+| colidiu | 0 de 10 |
+| saiu_da_pista | 10 de 10 |
+| vel_media | 25.9 +- 6.1 |
+| passos | 76 +- 53 |
+| recompensa | 58.0 +- 60.0 |
+| fracao_rota | 0.147 +- 0.131 |
+| erro_lat_medio_m | 1.042 +- 0.481 |
+| erro_lat_max_m | 3.777 +- 0.390 |
+| var_direcao | 0.044 +- 0.019 |
+
+media +- desvio-padrao amostral (n-1) sobre os episodios
+inferencia da rede (NumPy): 6.8 ms por quadro, media de 764 quadros

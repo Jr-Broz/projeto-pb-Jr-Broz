@@ -185,6 +185,19 @@ class LaserVirtual(Node):
         if p:
             self.get_logger().info(f'mapa desenhado em {p} — confira se e\' a sua sala')
 
+        # ── origem do odom no mundo ────────────────────────────────
+        # O /odom do Gazebo nasce em (0,0) no ponto onde o robo foi
+        # criado, e o bringup cria em (-3.0, 0.0). Este no marcha raios
+        # contra a geometria do MUNDO, entao a pose crua do odom calcula
+        # o scan para um ponto 3 m a leste do robo. Perto da largada
+        # ainda cai dentro da sala e o Nav2 aguenta; no waypoint de
+        # x=+3.1 o odom marca +6.1, FORA da parede leste (x=5), e todo
+        # feixe vira lixo — foi o que gerou as 12 recuperacoes e os
+        # caminhos de 11 m onde a reta tem 7,9 m.
+        self.declare_parameter('origem_x', -3.0)
+        self.declare_parameter('origem_y', 0.0)
+        self.declare_parameter('origem_yaw', 0.0)
+
         self.angulos = np.linspace(-math.pi, math.pi, FEIXES, endpoint=False)
         self.pose = None
         self.pub = self.create_publisher(LaserScan, 'scan', 10)
@@ -200,7 +213,14 @@ class LaserVirtual(Node):
         q = m.pose.pose.orientation
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y),
                          1 - 2 * (q.y * q.y + q.z * q.z))
-        self.pose = (m.pose.pose.position.x, m.pose.pose.position.y, yaw)
+        ox = float(self.get_parameter('origem_x').value)
+        oy = float(self.get_parameter('origem_y').value)
+        oyaw = float(self.get_parameter('origem_yaw').value)
+        px, py = m.pose.pose.position.x, m.pose.pose.position.y
+        c, sn = math.cos(oyaw), math.sin(oyaw)
+        self.pose = (ox + c * px - sn * py,
+                     oy + sn * px + c * py,
+                     yaw + oyaw)
 
     def _passo(self):
         if self.pose is None:
