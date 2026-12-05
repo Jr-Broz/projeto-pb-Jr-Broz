@@ -1,0 +1,40 @@
+[INFO] [1796430056.094414506] [rota]: esperando o servidor navigate_to_pose...
+[INFO] [1796430056.348148893] [rota]: servidor no ar.
+[INFO] [1796430056.348977030] [rota]: [volta 1 ponto 1/5]: indo para (-3.10, 2.50, 3.14)
+[INFO] [1796430056.658932003] [rota]:   faltam 0.0 m  (recuperacoes: 0)
+[INFO] [1796430056.683254057] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430059.147712092] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430067.110775503] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796430074.760860601] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430082.340885566] [rota]: [volta 1 ponto 1/5]: chegou.
+[INFO] [1796430082.341512182] [rota]: [volta 1 ponto 1/5]: observando a placa por 4 s
+[INFO] [1796430086.421745823] [rota]: [volta 1 ponto 2/5]: indo para (-3.10, -2.50, 3.14)
+[INFO] [1796430086.431658073] [rota]:   faltam 0.3 m  (recuperacoes: 0)
+[INFO] [1796430086.446065385] [rota]:   faltam 4.8 m  (recuperacoes: 0)
+[INFO] [1796430091.385362271] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430091.557358531] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430091.683638036] [rota]:   faltam 4.5 m  (recuperacoes: 0)
+[INFO] [1796430099.582948165] [rota]:   faltam 3.5 m  (recuperacoes: 0)
+[INFO] [1796430106.940313798] [rota]:   faltam 2.5 m  (recuperacoes: 0)
+[INFO] [1796430127.377833648] [rota]:   faltam 1.5 m  (recuperacoes: 0)
+[INFO] [1796430134.979481133] [rota]:   faltam 0.5 m  (recuperacoes: 0)
+[INFO] [1796430143.818818102] [rota]: [volta 1 ponto 2/5]: chegou.
+[INFO] [1796430143.819515406] [rota]: [volta 1 ponto 2/5]: observando a placa por 4 s
+[INFO] [1796430147.899598525] [rota]: [volta 1 ponto 3/5]: indo para (3.10, 2.50, -0.00)
+[INFO] [1796430147.911078552] [rota]:   faltam 0.2 m  (recuperacoes: 0)
+[INFO] [1796430147.930578982] [rota]:   faltam 7.9 m  (recuperacoes: 0)
+[INFO] [1796430212.100976863] [rota]:   faltam 7.5 m  (recuperacoes: 0)
+[INFO] [1796430233.332204928] [rota]:   faltam 6.5 m  (recuperacoes: 4)
+[INFO] [1796430239.891399826] [rota]:   faltam 5.5 m  (recuperacoes: 4)
+[INFO] [1796430246.471806668] [rota]:   faltam 4.5 m  (recuperacoes: 4)
+[INFO] [1796430254.009870370] [rota]:   faltam 3.5 m  (recuperacoes: 4)
+[INFO] [1796430277.337591629] [rota]:   faltam 2.5 m  (recuperacoes: 4)
+[ERROR] [1796430391.842280109] [rota]: [volta 1 ponto 3/5]: ABORTADO (o Nav2 desistiu)
+[WARN] [1796430391.848033476] [rota]: [volta 1 ponto 3/5] nao foi cumprido -- seguindo para o proximo. Rota de patrulha que para no primeiro tropeco nao patrulha.
+[INFO] [1796430391.849155400] [rota]: [volta 1 ponto 4/5]: indo para (3.10, -2.50, -0.00)
+[ERROR] [1796430391.862942895] [rota]: [volta 1 ponto 4/5]: goal RECUSADO pelo servidor
+[WARN] [1796430391.866775006] [rota]: [volta 1 ponto 4/5] nao foi cumprido -- seguindo para o proximo. Rota de patrulha que para no primeiro tropeco nao patrulha.
+[INFO] [1796430391.873564496] [rota]: [volta 1 ponto 5/5]: indo para (-0.00, 2.10, 1.57)
+[ERROR] [1796430391.889262562] [rota]: [volta 1 ponto 5/5]: goal RECUSADO pelo servidor
+[WARN] [1796430391.893065759] [rota]: [volta 1 ponto 5/5] nao foi cumprido -- seguindo para o proximo. Rota de patrulha que para no primeiro tropeco nao patrulha.
+[INFO] [1796430391.898631692] [rota]: volta 1 concluida.

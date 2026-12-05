@@ -1,0 +1,10 @@
+{"reino": "Animalia", "filo": "Arthropoda", "subfilo": "Chelicerata", "classe": "Arachnida", "ordem": "Araneae", "nome_comum": "Viuva-negra", "nome_ingles": "Black Widow", "familia": "Theridiidae", "genero": "Latrodectus", "especie": "Latrodectus mactans", "caracteristicas": "Femea preta brilhante com marca vermelha em ampulheta no ventre. Veneno neurotoxico (latrotoxina). Teia irregular, em emaranhado.", "confianca": 0.644}
+---
+{"reino": "Animalia", "filo": "Arthropoda", "subfilo": "Chelicerata", "classe": "Arachnida", "ordem": "Araneae", "nome_comum": "Tarantula-azul", "nome_ingles": "Blue Tarantula", "familia": "Theraphosidae", "genero": "Poecilotheria", "especie": "Poecilotheria metallica", "caracteristicas": "Caranguejeira arboricola de coloracao azul metalica. Endemica de uma area restrita da India e criticamente ameacada.", "confianca": 0.568}
+---
+{"reino": "Animalia", "filo": "Arthropoda", "subfilo": "Chelicerata", "classe": "Arachnida", "ordem": "Araneae", "nome_comum": "Aranha-de-jardim-amarela", "nome_ingles": "Yellow Garden Spider", "familia": "Araneidae", "genero": "Argiope", "especie": "Argiope aurantia", "caracteristicas": "Orbitela grande com padrao preto e amarelo. Tece um estabilimento em zigue-zague no centro da teia.", "confianca": 0.621}
+---
+{"reino": "Animalia", "filo": "Arthropoda", "subfilo": "Chelicerata", "classe": "Arachnida", "ordem": "Araneae", "nome_comum": "Aranha-de-jardim-amarela", "nome_ingles": "Yellow Garden Spider", "familia": "Araneidae", "genero": "Argiope", "especie": "Argiope aurantia", "caracteristicas": "Orbitela grande com padrao preto e amarelo. Tece um estabilimento em zigue-zague no centro da teia.", "confianca": 0.667}
+---
+{"reino": "Animalia", "filo": "Arthropoda", "subfilo": "Chelicerata", "classe": "Arachnida", "ordem": "Araneae", "nome_comum": "Aranha-de-jardim-amarela", "nome_ingles": "Yellow Garden Spider", "familia": "Araneidae", "genero": "Argiope", "especie": "Argiope aurantia", "caracteristicas": "Orbitela grande com padrao preto e amarelo. Tece um estabilimento em zigue-zague no centro da teia.", "confianca": 0.567}
+---

@@ -1,0 +1,24 @@
+══════ recorte 0.06 ══════
+vista_aranha_espinhosa.png            1  Tarantula-azul 59%
+vista_jardim_amarela.png              1  Aranha-de-jardim-amarela 75%
+vista_joelho_vermelho.png             2  Caranguejeira-joelho-vermelho 57%, Caranguejeira-joelho-vermelho 81%
+vista_tarantula_azul.png              1  Tarantula-azul 50%
+vista_viuva_negra.png                 1  Viuva-negra 86%
+
+imagens segmentadas em /home/joao/projeto-pb/at/saidas/0204-recorte/r0.06/seg-*.png
+══════ recorte 0.18 ══════
+vista_aranha_espinhosa.png            1  Aranha-de-jardim-amarela 59%
+vista_jardim_amarela.png              1  Aranha-de-jardim-amarela 65%
+vista_joelho_vermelho.png             2  Caranguejeira-joelho-vermelho 46%, Caranguejeira-joelho-vermelho 62%
+vista_tarantula_azul.png              1  Tarantula-azul 59%
+vista_viuva_negra.png                 1  Viuva-negra 63%
+
+imagens segmentadas em /home/joao/projeto-pb/at/saidas/0204-recorte/r0.18/seg-*.png
+══════ recorte 0.22 ══════
+vista_aranha_espinhosa.png            1  Aranha-de-jardim-amarela 67%
+vista_jardim_amarela.png              1  Aranha-de-jardim-amarela 62%
+vista_joelho_vermelho.png             2  Caranguejeira-joelho-vermelho 72%, Caranguejeira-joelho-vermelho 66%
+vista_tarantula_azul.png              1  Tarantula-azul 60%
+vista_viuva_negra.png                 1  Viuva-negra 57%
+
+imagens segmentadas em /home/joao/projeto-pb/at/saidas/0204-recorte/r0.22/seg-*.png

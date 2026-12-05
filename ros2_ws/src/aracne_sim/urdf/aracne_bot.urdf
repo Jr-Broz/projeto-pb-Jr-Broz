@@ -135,7 +135,7 @@
   <joint name="camera_tilt_joint" type="revolute">
     <parent link="mastro_link" />
     <child link="camera_base_link" />
-    <origin xyz="0 0 0.30" rpy="0 0 0" />
+    <origin xyz="0 0 0.30" rpy="0 -0.30 0" />
     <axis xyz="0 1 0" />
     <limit lower="-0.6109" upper="0.3491" effort="2.0" velocity="1.0" />
     <dynamics damping="0.05" />
